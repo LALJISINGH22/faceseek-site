@@ -1134,7 +1134,7 @@
               <li>Secure hardware-bound offline license</li>
               <li>Bonus: First 100 get Studio Pack PDF</li>
             </ul>
-            <button class="price-btn" type="button" data-plan-base="Standard Studio">Request Standard Key →</button>
+            <button class="price-btn" id="buySingleBtn" type="button" data-plan-base="Standard Studio">Buy PRO Now — ₹999 →</button>
           </div>
 
           <div class="price-card">
@@ -1150,7 +1150,7 @@
               <li>Priority troubleshooting via email</li>
               <li>Early access to V21 batch &amp; auto-folders</li>
             </ul>
-            <button class="price-btn" type="button" data-plan-base="Studio Pack (3 PCs)">Request Studio Pack →</button>
+            <button class="price-btn" id="buyStudioBtn" type="button" data-plan-base="Studio Pack (3 PCs)">Buy 3-PC Pack — ₹2,499 →</button>
           </div>
         </div>
       </div>
@@ -1296,7 +1296,18 @@
     </div>
 
     <div class="drawer-card">
-      <div style="font-weight:600;font-size:15px">3. Get Purchase Kit / License Key by Email</div>
+      <div style="font-weight:600;font-size:15px">3. Instant Checkout (Razorpay — UPI / Card)</div>
+      <p style="font-size:13px;line-height:1.5;color:var(--ink-soft)">
+        Official <strong>Internet Mania World Store</strong> checkout. Pay securely via UPI, Debit/Credit Card, or NetBanking.
+      </p>
+      <div class="btn-row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <a class="btn-sm btn-sm-dark" href="https://rzp.io/rzp/imws" target="_blank" rel="noopener" style="justify-content:center">Pay ₹999 (1 PC) ↗</a>
+        <a class="btn-sm btn-sm-light" href="https://rzp.io/rzp/imws3" target="_blank" rel="noopener" style="justify-content:center">Pay ₹2,499 (3 PCs) ↗</a>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div style="font-weight:600;font-size:15px">4. Get Purchase Kit / License Key by Email</div>
       <p style="font-size:13px;color:var(--ink-soft)">Selected plan: <strong id="selectedPlanLabel">Trial (₹0)</strong></p>
 
       <div>
@@ -1346,6 +1357,8 @@
         trialSha256: '9B3A1E683DDBFDD2E4B3D7E24E1A1708C628968AA1DB5B20E339D407DEDA0878',
         trialDownloadUrl: 'https://github.com/LALJISINGH22/faceseek-releases/releases/download/v20.4/FaceSeek_V20_FREE_TRIAL_Windows.zip',
         proDownloadUrl: 'https://github.com/LALJISINGH22/faceseek-releases/releases/download/v20.4/FaceSeek_V20_PRO_FULL_Windows.zip',
+        razorpaySingleUrl: 'https://rzp.io/rzp/imws',
+        razorpayStudioUrl: 'https://rzp.io/rzp/imws3',
         apiBase: '',          // Add Cloudflare Worker URL here when Resend auto-email is connected
       };
       const SUPPORT_EMAIL = window.FACESEEK_CONFIG.supportEmail;
@@ -1802,9 +1815,24 @@
       document.getElementById('closeDrawerBtn').addEventListener('click', closeOverlays);
       backdrop.addEventListener('click', closeOverlays);
       document.querySelectorAll('[data-plan-base]').forEach(btn => btn.addEventListener('click', () => {
+        const base = btn.dataset.planBase;
         const card = btn.closest('.price-card');
         const amt = card.querySelector('.price-amount').textContent;
-        openDrawer(`${btn.dataset.planBase} (${amt})`);
+        if (planCurrency === 'inr' && planMode === 'single') {
+          if (base === 'Standard Studio' && window.FACESEEK_CONFIG.razorpaySingleUrl) {
+            window.open(window.FACESEEK_CONFIG.razorpaySingleUrl, '_blank', 'noopener');
+            playTone(720, 0.08);
+            showToast('Opening Razorpay checkout — ₹999 (1 PC)');
+            return;
+          }
+          if (base === 'Studio Pack (3 PCs)' && window.FACESEEK_CONFIG.razorpayStudioUrl) {
+            window.open(window.FACESEEK_CONFIG.razorpayStudioUrl, '_blank', 'noopener');
+            playTone(720, 0.08);
+            showToast('Opening Razorpay checkout — ₹2,499 (3 PCs)');
+            return;
+          }
+        }
+        openDrawer(`${base} (${amt})`);
       }));
       // copyTrialPathBtn handled below (copies exact SHA-256 checksum)
 
@@ -2043,6 +2071,10 @@
         });
         document.querySelectorAll('[data-currency]').forEach(b => b.classList.toggle('active', b.dataset.currency === planCurrency));
         document.getElementById('headerCurrLabel').textContent = planCurrency === 'usd' ? '$ USD' : '₹ INR';
+        const bs = document.getElementById('buySingleBtn');
+        const bt = document.getElementById('buyStudioBtn');
+        if (bs) bs.textContent = (planCurrency === 'inr' && planMode === 'single') ? 'Buy PRO Now — ₹999 →' : 'Request Standard Key →';
+        if (bt) bt.textContent = (planCurrency === 'inr' && planMode === 'single') ? 'Buy 3-PC Pack — ₹2,499 →' : 'Request Studio Pack →';
       }
       document.getElementById('headerCurrBtn').addEventListener('click', () => {
         planCurrency = planCurrency === 'inr' ? 'usd' : 'inr';
