@@ -543,6 +543,37 @@
       .sound-btn { width: 40px; height: 40px; }
       .hero { min-height: auto; padding-top: 104px; }
     }
+    /* Sleek Dark Mode override — Light mode remains 100% unchanged! */
+    [data-theme="dark"] {
+      --bg: #0b0d12;
+      --bg-alt: #12151f;
+      --surface: #141720;
+      --surface-soft: #1d212e;
+      --ink: #f3f4f6;
+      --ink-soft: #c0c5d2;
+      --ink-muted: #8e94a6;
+      --charcoal: #f3f4f6;
+      --charcoal-hover: #ffffff;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --shadow-soft: 0 20px 55px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 34px 78px rgba(0, 0, 0, 0.65);
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(980px 560px at 84% -6%, rgba(59, 130, 246, 0.14), transparent 60%),
+        radial-gradient(820px 520px at 4% 22%, rgba(99, 102, 241, 0.10), transparent 65%),
+        var(--bg);
+    }
+    [data-theme="dark"] .site-header.scrolled { background: rgba(11, 13, 18, 0.80); border-bottom-color: rgba(255,255,255,0.08); }
+    [data-theme="dark"] .pill-dark, [data-theme="dark"] .btn-sm-dark, [data-theme="dark"] .cta-primary, [data-theme="dark"] .price-btn { background: #f3f4f6; color: #0b0c10; }
+    [data-theme="dark"] .pill-dark .dot { background: #0b0c10; }
+    [data-theme="dark"] .pill-light, [data-theme="dark"] .btn-sm-light, [data-theme="dark"] .cta-secondary, [data-theme="dark"] .curr-mini, [data-theme="dark"] .sound-btn { background: #1c202c; color: #f3f4f6; border-color: rgba(255,255,255,0.12); }
+    [data-theme="dark"] .input { background: #1c202c; color: #f3f4f6; border-color: rgba(255,255,255,0.14); }
+    [data-theme="dark"] .overlay-menu { background: #0b0d12; }
+    [data-theme="dark"] .drawer { background: #10131c; color: #f3f4f6; }
+    [data-theme="dark"] .drawer-card { background: #171b26; border-color: rgba(255,255,255,0.10); }
+    [data-theme="dark"] .price-card.featured { background: #1d2230; color: #f3f4f6; border-color: rgba(96,165,250,0.45); }
     @media (hover: none) { .cursor-pill, .cursor-aura { display: none !important; } }
   </style>
 </head>
@@ -559,6 +590,10 @@
     </a>
 
     <div class="header-controls">
+      <button class="curr-mini" id="themeToggleBtn" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+        <span id="themeToggleLabel">🌙</span>
+      </button>
+
       <button class="curr-mini" id="headerCurrBtn" type="button" title="Switch India INR / Global USD">
         <span id="headerCurrLabel">₹ INR</span>
       </button>
@@ -676,9 +711,12 @@
         </div>
 
         <div class="film-shell reveal" data-cursor="WATCH FILM">
-          <video controls playsinline preload="metadata" poster="./assets/videos/commercial_poster.jpg">
+          <video id="launchFilmVideo" controls playsinline preload="metadata" poster="./assets/videos/commercial_poster.jpg">
             <source src="./assets/videos/FaceSeek_V20_Commercial_Launch.mp4" type="video/mp4" />
           </video>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button class="btn-sm btn-sm-light" id="restartFilmBtn" type="button">↺ Play from Start (0:00)</button>
         </div>
       </div>
     </section>
@@ -1179,7 +1217,9 @@
         <div class="footer-word">FACESEEK</div>
         <div class="footer-actions">
           <button class="pill-btn pill-dark" id="footerTrialBtn" type="button"><span>GET TRIAL</span><span class="dot"></span></button>
-          <button class="pill-btn pill-light" data-copy-email type="button">COPY EMAIL</button>
+          <a class="pill-btn pill-light" href="./privacy.html">PRIVACY</a>
+          <a class="pill-btn pill-light" href="./community.html">COMMUNITY</a>
+          <a class="pill-btn pill-light" href="./contact.html">CONTACT</a>
           <a class="pill-btn pill-light" href="https://www.youtube.com/@internetmaniaworldstore" target="_blank" rel="noopener">YOUTUBE ↗</a>
         </div>
       </div>
@@ -1228,11 +1268,11 @@
     </div>
 
     <div class="drawer-card">
-      <div style="font-weight:600;font-size:15px">1. Instant Free Trial Download (Windows)</div>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--ink-soft)">
-        <strong>FaceSeek_V20_FREE_TRIAL_Windows.zip</strong> (<span id="trialSizeLabel">108.84 MB</span> • No license key needed • Verified Windows build). Test up to <strong>50 files</strong> and the <strong>first 1 minute (01:00) of any video</strong> completely offline.
+      <div style="font-weight:600;font-size:15px">1. Free Trial Download (Windows — No Key Needed)</div>
+      <p style="font-size:13px;line-height:1.5;color:var(--ink-soft)">
+        <strong>FaceSeek_V20_FREE_TRIAL_Windows.zip</strong> (<span id="trialSizeLabel">108.84 MB</span>). Quick Name + Email + Mobile setup only. Test <strong>50 files</strong> &amp; <strong>first 01:00 per video</strong> (repeatable unlimited times).
       </p>
-      <div style="font-family:var(--font-mono);font-size:10.5px;line-height:1.45;color:var(--ink-muted);background:#F4F4F9;border:1px solid var(--border);border-radius:10px;padding:8px 10px;word-break:break-all;">
+      <div style="font-family:var(--font-mono);font-size:10px;line-height:1.4;color:var(--ink-muted);background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:7px 9px;word-break:break-all;">
         SHA-256: <span id="trialShaLabel">9B3A1E683DDBFDD2E4B3D7E24E1A1708C628968AA1DB5B20E339D407DEDA0878</span>
       </div>
       <div class="btn-row">
@@ -1243,7 +1283,21 @@
     </div>
 
     <div class="drawer-card">
-      <div style="font-weight:600;font-size:15px">2. Get Download Link / Purchase Kit by Email</div>
+      <div style="font-weight:600;font-size:15px">2. Full PRO Download (Registration + Key Required)</div>
+      <p style="font-size:13px;line-height:1.5;color:var(--ink-soft)">
+        <strong>FaceSeek_V20_PRO_FULL_Windows.zip</strong> (108.84 MB). Unlimited folders &amp; full-length videos. Requires <strong>mandatory registration &amp; signed License Key</strong> (locked to 1 PC + 1 Email) on first launch.
+      </p>
+      <div style="font-family:var(--font-mono);font-size:10px;line-height:1.4;color:var(--ink-muted);background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:7px 9px;word-break:break-all;">
+        SHA-256: 3472E37423B5E4825378825A3882D20698B715CB186C0211E551E049146E78D9
+      </div>
+      <div class="btn-row">
+        <button class="btn-sm btn-sm-dark" id="directDownloadProBtn" type="button">↓ Download PRO Full</button>
+        <button class="btn-sm btn-sm-light" id="copyProShaBtn" type="button">Copy PRO SHA-256</button>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div style="font-weight:600;font-size:15px">3. Get Purchase Kit / License Key by Email</div>
       <p style="font-size:13px;color:var(--ink-soft)">Selected plan: <strong id="selectedPlanLabel">Trial (₹0)</strong></p>
 
       <div>
@@ -1800,8 +1854,41 @@
         }
       });
       document.getElementById('copyTrialPathBtn').addEventListener('click', () => {
-        copyText(window.FACESEEK_CONFIG.trialSha256, 'SHA-256 checksum copied');
+        copyText(window.FACESEEK_CONFIG.trialSha256, 'Trial SHA-256 copied');
       });
+      document.getElementById('directDownloadProBtn').addEventListener('click', () => {
+        const u = window.FACESEEK_CONFIG.proDownloadUrl;
+        if (u) { window.open(u, '_blank', 'noopener'); showToast('Opening PRO Full download (license key required on launch)'); }
+      });
+      document.getElementById('copyProShaBtn').addEventListener('click', () => {
+        copyText('3472E37423B5E4825378825A3882D20698B715CB186C0211E551E049146E78D9', 'PRO SHA-256 copied');
+      });
+      // Always reset commercial film player to 0:00 on every page refresh + 1-click Play from Start!
+      const filmVid = document.getElementById('launchFilmVideo');
+      if (filmVid) {
+        filmVid.currentTime = 0;
+        window.addEventListener('pageshow', () => { try { filmVid.currentTime = 0; } catch (_) {} });
+      }
+      const restartFilmBtn = document.getElementById('restartFilmBtn');
+      if (restartFilmBtn && filmVid) {
+        restartFilmBtn.addEventListener('click', () => { filmVid.currentTime = 0; filmVid.play().catch(() => {}); });
+      }
+      // Dark / Light mode toggle persisted across index, privacy, community, and contact pages!
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const themeLbl = document.getElementById('themeToggleLabel');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('fs_theme', t); } catch (_) {}
+        if (themeLbl) themeLbl.textContent = t === 'dark' ? '☀️' : '🌙';
+      }
+      applyTheme((() => { try { return localStorage.getItem('fs_theme') || 'light'; } catch (_) { return 'light'; } })());
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(cur);
+          showToast(cur === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+        });
+      }
       document.getElementById('sendInstantEmailBtn').addEventListener('click', async () => {
         const email = document.getElementById('reqEmail').value.trim();
         const name = document.getElementById('reqName').value.trim();
