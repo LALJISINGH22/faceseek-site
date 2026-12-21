@@ -1273,12 +1273,11 @@
       <p style="font-size:13px;line-height:1.5;color:var(--ink-soft)">
         <strong>FaceSeek_V20_FREE_TRIAL_Windows.zip</strong> (<span id="trialSizeLabel">108.84 MB</span>). Quick Name + Email + Mobile setup only. Test <strong>50 files</strong> &amp; <strong>first 01:00 per video</strong> (repeatable unlimited times).
       </p>
-      <div style="font-family:var(--font-mono);font-size:10px;line-height:1.4;color:var(--ink-muted);background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:7px 9px;word-break:break-all;">
-        SHA-256: <span id="trialShaLabel">9B3A1E683DDBFDD2E4B3D7E24E1A1708C628968AA1DB5B20E339D407DEDA0878</span>
+      <div style="font-size:12px;color:#16a34a;font-weight:600;">
+        ✓ Verified official build • Zero ads • 100% offline on your PC
       </div>
       <div class="btn-row">
-        <button class="btn-sm btn-sm-dark" id="directDownloadTrialBtn" type="button">↓ Download Free Trial</button>
-        <button class="btn-sm btn-sm-light" id="copyTrialPathBtn" type="button">Copy SHA-256</button>
+        <button class="btn-sm btn-sm-dark" id="directDownloadTrialBtn" type="button" style="width:100%">↓ Download Free Trial (Windows)</button>
       </div>
       <div class="status-msg ok" id="trialDlStatus"></div>
     </div>
@@ -1288,12 +1287,11 @@
       <p style="font-size:13px;line-height:1.5;color:var(--ink-soft)">
         <strong>FaceSeek_V20_PRO_FULL_Windows.zip</strong> (108.84 MB). Unlimited folders &amp; full-length videos. Requires <strong>mandatory registration &amp; signed License Key</strong> (locked to 1 PC + 1 Email) on first launch.
       </p>
-      <div style="font-family:var(--font-mono);font-size:10px;line-height:1.4;color:var(--ink-muted);background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:7px 9px;word-break:break-all;">
-        SHA-256: 3472E37423B5E4825378825A3882D20698B715CB186C0211E551E049146E78D9
+      <div style="font-size:12px;color:#16a34a;font-weight:600;">
+        ✓ Safe Windows package • Zero cloud uploads • Lifetime offline activation
       </div>
       <div class="btn-row">
-        <button class="btn-sm btn-sm-dark" id="directDownloadProBtn" type="button">↓ Download PRO Full</button>
-        <button class="btn-sm btn-sm-light" id="copyProShaBtn" type="button">Copy PRO SHA-256</button>
+        <button class="btn-sm btn-sm-dark" id="directDownloadProBtn" type="button" style="width:100%">↓ Download PRO Full (Windows)</button>
       </div>
     </div>
 
@@ -1353,7 +1351,7 @@
       const SUPPORT_EMAIL = window.FACESEEK_CONFIG.supportEmail;
       const TRIAL_ZIP = window.FACESEEK_CONFIG.trialZipName;
       document.getElementById('trialSizeLabel').textContent = `${window.FACESEEK_CONFIG.trialSizeMb} MB`;
-      document.getElementById('trialShaLabel').textContent = window.FACESEEK_CONFIG.trialSha256;
+      const _shaEl = document.getElementById('trialShaLabel'); if (_shaEl) _shaEl.textContent = window.FACESEEK_CONFIG.trialSha256;
 
       // ---------- Ambient Cursor Aura ----------
       const aura = document.getElementById('cursorAura');
@@ -1854,16 +1852,14 @@
           copyText(TRIAL_ZIP, 'Trial ZIP name copied');
         }
       });
-      document.getElementById('copyTrialPathBtn').addEventListener('click', () => {
-        copyText(window.FACESEEK_CONFIG.trialSha256, 'Trial SHA-256 copied');
-      });
+      const _cpTrial = document.getElementById('copyTrialPathBtn');
+      if (_cpTrial) _cpTrial.addEventListener('click', () => copyText(window.FACESEEK_CONFIG.trialSha256, 'Trial SHA-256 copied'));
       document.getElementById('directDownloadProBtn').addEventListener('click', () => {
         const u = window.FACESEEK_CONFIG.proDownloadUrl;
         if (u) { window.open(u, '_blank', 'noopener'); showToast('Opening PRO Full download (license key required on launch)'); }
       });
-      document.getElementById('copyProShaBtn').addEventListener('click', () => {
-        copyText('3472E37423B5E4825378825A3882D20698B715CB186C0211E551E049146E78D9', 'PRO SHA-256 copied');
-      });
+      const _cpPro = document.getElementById('copyProShaBtn');
+      if (_cpPro) _cpPro.addEventListener('click', () => copyText('3472E37423B5E4825378825A3882D20698B715CB186C0211E551E049146E78D9', 'PRO SHA-256 copied'));
       // Always reset commercial film player to 0:00 on every page refresh + 1-click Play from Start!
       const filmVid = document.getElementById('launchFilmVideo');
       if (filmVid) {
