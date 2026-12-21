@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceSeek V20 PRO Global — Private Offline Face &amp; Video Search ($ USD)</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+  <meta name="description" content="FaceSeek V20 PRO — Enterprise-grade offline Windows face search for global wedding studios, film editors, and security teams. Free trial $0." />
+  <meta name="theme-color" content="#F0EFF4" />
+  <style>
+    :root {
+      --bg: #F0EFF4; --surface: #FFFFFF; --charcoal: #1E2128; --accent: #1D4ED8;
+      --green: #16A34A; --ink: #0B0C10; --muted: #5C6170; --border: rgba(11,12,16,0.09);
+      --shadow: 0 22px 54px rgba(18, 22, 34, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; color: var(--ink); line-height: 1.55; overflow-x: hidden;
+      background: radial-gradient(950px 520px at 85% -4%, rgba(59,130,246,0.12), transparent 60%), var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(240,239,244,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; display: inline-flex; align-items: center; gap: 8px; }
+    .region-tag { background: #DBEAFE; color: #1E40AF; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.06em; }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px;
+      border-radius: 10px; font-size: 14px; font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-dark { background: var(--charcoal); color: #fff; }
+    .btn-dark:hover { background: #0A0B0E; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #1E40AF; }
+    .btn-light { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-light:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 8px 13px; font-size: 12.5px; }
+
+    .hero { padding: 52px 0 38px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 38px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--border); color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.07em; margin-bottom: 16px; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.06; letter-spacing: -0.04em; font-weight: 800; margin-bottom: 14px; }
+    .hero p { font-size: clamp(15px, 2vw, 17px); color: var(--muted); margin-bottom: 24px; max-width: 540px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink); font-weight: 600; }
+    .hero-media { background: var(--charcoal); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-media video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .hero-cap { color: #CBD5E1; font-size: 11.5px; padding: 10px 14px; display: flex; justify-content: space-between; letter-spacing: 0.06em; }
+
+    section { padding: 48px 0; }
+    .sec-title { font-size: clamp(24px, 3.6vw, 36px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 15px; margin-bottom: 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: 0 12px 30px rgba(18,22,34,0.045); }
+    .card img { width: 100%; border-radius: 12px; margin-bottom: 14px; aspect-ratio: 16/10; object-fit: cover; }
+    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .dl-card { display: flex; flex-direction: column; gap: 12px; border: 1.5px solid var(--border); }
+    .dl-card.featured { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+    .dl-card.featured p, .dl-card.featured .dl-list { color: #D1D5DB; }
+    .pill-mini { display: inline-block; width: fit-content; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; }
+    .featured .pill-mini { background: #2563EB; color: #fff; }
+    .price-big { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; }
+    .strike { text-decoration: line-through; color: #9CA3AF; font-size: 20px; margin-right: 8px; }
+    .dl-list { list-style: none; font-size: 14px; color: #374151; display: flex; flex-direction: column; gap: 8px; }
+    .dl-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .featured .dl-list li::before { color: #86EFAC; }
+    .hash { font-family: Consolas, monospace; font-size: 10.5px; background: rgba(11,12,16,0.04); padding: 7px 10px; border-radius: 8px; word-break: break-all; color: #4B5563; }
+    .featured .hash { background: rgba(255,255,255,0.08); color: #D1D5DB; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(11,12,16,0.60); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 480px; border-radius: 20px; padding: 26px; max-height: 92vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.3); }
+    .modal label { display: block; font-size: 11.5px; font-weight: 700; color: #374151; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .modal input { width: 100%; padding: 11px 12px; border: 1.5px solid #D1D5DB; border-radius: 10px; font-size: 14px; font-family: inherit; }
+    .modal input:focus { outline: none; border-color: var(--accent); }
+    .status { font-size: 13px; margin-top: 10px; font-weight: 600; color: var(--green); }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">• FaceSeek <span class="region-tag">GLOBAL EDITION</span></div>
+      <div class="nav-links">
+        <a class="btn btn-light btn-sm" href="#downloads">Downloads</a>
+        <a class="btn btn-light btn-sm" href="#pricing">Pricing ($ USD)</a>
+        <a class="btn btn-light btn-sm" href="./india.html">🇮🇳 India Site (₹ INR)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="kicker">LAUNCH OFFER • CODE NEWARRIVAL — 60% OFF</div>
+        <h1>Find any face. Across every frame.</h1>
+        <p>100% offline Windows desktop software for photo studios, film editors, and security teams. Zero cloud uploads, full local privacy, and instant email license delivery.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-dark" href="#downloads">↓ Download Free Trial ($0)</a>
+          <button class="btn btn-accent" onclick="openOrder('PRO Single-PC ($19)', '$19', true)">Buy PRO Full ($19) →</button>
+        </div>
+        <div class="trust-row">
+          <span>✓ Windows 10 &amp; 11</span>
+          <span>✓ Zero Cloud Uploads</span>
+          <span>✓ Instant Email Purchase Kit</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <video src="./assets/videos/demo_cctv_tracked.mp4" poster="./assets/card_cctv_night.jpg" autoplay muted loop playsinline></video>
+        <div class="hero-cap"><span>LIVE DEMO • SECURITY FOOTAGE</span><span>100% LOCAL ENGINE</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Engineered for real archives.</h2>
+      <p class="sec-sub">No subscriptions forced. No client footage leaves your hard drive.</p>
+      <div class="grid-3">
+        <div class="card">
+          <img src="./assets/card_cctv_night.jpg" alt="Security footage tracking" loading="lazy" />
+          <h3>Long Video Timestamps</h3>
+          <p>Drop a single MP4, MKV, or MOV file and jump directly to every verified appearance with exact timestamps.</p>
+        </div>
+        <div class="card">
+          <img src="./assets/card_group_tiles.jpg" alt="Group photo deep tile scan" loading="lazy" />
+          <h3>Group Photo Mode</h3>
+          <p>Overlapping high-resolution tile scanning picks up small distant faces in large event and crowd photos.</p>
+        </div>
+        <div class="card">
+          <img src="./assets/card_video_timeline.jpg" alt="Offline desktop workflow" loading="lazy" />
+          <h3>Private Local Export</h3>
+          <p>Review live match previews, select exact hits, and export files with a clean match report — 100% offline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2 class="sec-title">Two separate editions. One-click downloads.</h2>
+      <p class="sec-sub">Free Trial runs immediately without a license key. PRO requires mandatory activation tied to your PC and email.</p>
+      <div class="grid-2">
+        <div class="card dl-card">
+          <span class="pill-mini">FREE TRIAL • NO KEY REQUIRED</span>
+          <h3>FaceSeek V20 Free Trial</h3>
+          <div class="price-big">$0</div>
+          <ul class="dl-list">
+            <li><strong>Zero license key needed</strong> — quick Name, Email &amp; Mobile setup on first launch</li>
+            <li>Scan up to <strong>50 photos/files</strong> per folder search</li>
+            <li>Test up to <strong>1 minute (01:00) per video</strong> — repeatable unlimited times</li>
+            <li>Identical detection accuracy on your own Windows PC</li>
+          </ul>
+          <div class="hash">SHA-256: <span id="shaTrial">WILL_UPDATE</span></div>
+          <button class="btn btn-dark" onclick="downloadPkg('trial')">↓ Download Free Trial (Windows ZIP)</button>
+          <button class="btn btn-light btn-sm" onclick="openOrder('Free Trial ($0)', '$0', false)">Send Free Trial Link to My Email</button>
+        </div>
+
+        <div class="card dl-card featured" id="pricing">
+          <span class="pill-mini">FULL PRO • MANDATORY ACTIVATION</span>
+          <h3>FaceSeek V20 PRO (Full)</h3>
+          <div><span class="strike">$49</span><span class="price-big">$19</span></div>
+          <ul class="dl-list">
+            <li><strong>Mandatory startup registration + signed key</strong> (will not proceed without valid key)</li>
+            <li><strong>Locked to 1 PC + 1 registered email</strong> — secure hardware &amp; email binding</li>
+            <li><strong>Unlimited photo folders &amp; full-length videos</strong></li>
+            <li>1 year of free updates + Purchase Kit delivered straight to your email</li>
+          </ul>
+          <div class="hash">SHA-256: <span id="shaPro">WILL_UPDATE</span></div>
+          <button class="btn btn-accent" onclick="openOrder('PRO Single-PC ($19)', '$19', true)">Buy PRO Full ($19) →</button>
+          <button class="btn btn-light btn-sm" onclick="openOrder('Studio 3-PC Pack ($49)', '$49', true)">Studio 3-PC Pack — $49 (Save 62%)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026–2027 Internet Mania World Store • Official International Storefront ($ USD Only)<br />
+      Support: <a href="mailto:internetmaniaworldstore@gmail.com" style="color:var(--ink);font-weight:700;">internetmaniaworldstore@gmail.com</a> •
+      <a href="./india.html" style="color:var(--accent);font-weight:700;">Switch to India Edition (₹ INR)</a>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="orderModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="modalTitle" style="font-size:20px;">Order FaceSeek V20 PRO</h3>
+        <button onclick="closeOrder()" style="border:0;background:#F1F5F9;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;">×</button>
+      </div>
+      <p id="modalPlan" style="font-size:13.5px;color:#5C6170;margin-bottom:6px;"></p>
+
+      <label>Full Name / Studio *</label>
+      <input id="fName" type="text" placeholder="e.g., Horizon Media Studio" />
+      <label>Email Address * (Purchase Kit &amp; key delivered here)</label>
+      <input id="fEmail" type="email" placeholder="you@company.com" />
+      <label>Mobile / Phone Number *</label>
+      <input id="fMobile" type="tel" placeholder="+1 ..." />
+
+      <div id="midWrap">
+        <label>Machine ID (Required for PRO Key — Optional during Trial)</label>
+        <input id="fMid" type="text" placeholder="FS20-XXXX-XXXX-XXXX" />
+        <label>Promo Code</label>
+        <input id="fCoupon" type="text" value="NEWARRIVAL" />
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn btn-accent" style="flex:1;" onclick="submitOrder()">Continue / Email Link →</button>
+        <button class="btn btn-light" onclick="downloadTicket()">Ticket (.txt)</button>
+      </div>
+      <div class="status" id="modalStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    window.FS_GLOBAL = {
+      supportEmail: 'internetmaniaworldstore@gmail.com',
+      paymentUrl: '',          // Paste your live Dodo Payments / PayPal checkout URL here
+      apiBase: '',             // Paste your Cloudflare Worker URL here
+      trialUrl: 'https://github.com/LALJISINGH22/faceseek-releases/releases/download/v20.4/FaceSeek_V20_FREE_TRIAL_Windows.zip',
+      proUrl: 'https://github.com/LALJISINGH22/faceseek-releases/releases/download/v20.4/FaceSeek_V20_PRO_FULL_Windows.zip',
+      trialSha256: '9B3A1E683DDBFDD2E4B3D7E24E1A1708C628968AA1DB5B20E339D407DEDA0878',
+      proSha256: '3472E37423B5E4825378825A3882D20698B715CB186C0211E551E049146E78D9'
+    };
+    document.getElementById('shaTrial').textContent = window.FS_GLOBAL.trialSha256;
+    document.getElementById('shaPro').textContent = window.FS_GLOBAL.proSha256;
+
+    let activePlan = '', needProFields = true;
+    function openOrder(plan, _price, isPro) {
+      activePlan = plan; needProFields = isPro;
+      document.getElementById('modalTitle').textContent = isPro ? 'Buy PRO Purchase Kit' : 'Free Trial Email Link';
+      document.getElementById('modalPlan').textContent = `Selected: ${plan}`;
+      document.getElementById('midWrap').style.display = isPro ? 'block' : 'none';
+      document.getElementById('modalStatus').textContent = '';
+      document.getElementById('orderModal').classList.add('open');
+    }
+    function closeOrder() { document.getElementById('orderModal').classList.remove('open'); }
+    function downloadPkg(kind) {
+      const url = kind === 'trial' ? window.FS_GLOBAL.trialUrl : window.FS_GLOBAL.proUrl;
+      if (url) { window.open(url, '_blank', 'noopener'); return; }
+      openOrder(kind === 'trial' ? 'Free Trial ($0)' : 'PRO Single-PC ($19)', kind === 'trial' ? '$0' : '$19', kind !== 'trial');
+      document.getElementById('modalStatus').textContent = '✓ Direct cloud download activates automatically once the Release URL is connected. Enter your email to request it now.';
+    }
+    function buildSummary() {
+      return [
+        'FACESEEK V20 GLOBAL — ORDER / TRIAL REQUEST',
+        `Plan      : ${activePlan}`,
+        `Name      : ${document.getElementById('fName').value.trim()}`,
+        `Email     : ${document.getElementById('fEmail').value.trim()}`,
+        `Phone     : ${document.getElementById('fMobile').value.trim()}`,
+        needProFields ? `Machine ID: ${document.getElementById('fMid').value.trim()}` : 'License   : None (Free Trial)',
+        needProFields ? `Promo Code: ${document.getElementById('fCoupon').value.trim()}` : ''
+      ].filter(Boolean).join('\n');
+    }
+    function downloadTicket() {
+      const blob = new Blob([buildSummary()], { type: 'text/plain' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'FaceSeek_Global_Ticket.txt'; a.click();
+    }
+    async function submitOrder() {
+      const name = document.getElementById('fName').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      const mobile = document.getElementById('fMobile').value.trim();
+      const st = document.getElementById('modalStatus');
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mobile.replace(/\D/g,'').length < 7) {
+        st.style.color = '#B91C1C'; st.textContent = 'Please enter a valid name, email address, and phone number.'; return;
+      }
+      st.style.color = '#16A34A';
+      if (needProFields && window.FS_GLOBAL.paymentUrl) {
+        window.open(window.FS_GLOBAL.paymentUrl, '_blank', 'noopener');
+        st.textContent = '✓ Redirecting to secure checkout — your Purchase Kit arrives immediately by email.';
+        return;
+      }
+      if (!needProFields && window.FS_GLOBAL.apiBase) {
+        const res = await fetch(`${window.FS_GLOBAL.apiBase}/api/trial-request`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, mobile })
+        });
+        const data = await res.json();
+        st.textContent = data.ok ? '✓ Free Trial download link sent to your email!' : (data.error || 'Error');
+        return;
+      }
+      window.location.href = `mailto:${window.FS_GLOBAL.supportEmail}?subject=${encodeURIComponent(`FaceSeek Global — ${activePlan}`)}&body=${encodeURIComponent(buildSummary())}`;
+      st.textContent = '✓ Opening email draft — automated checkout activates as soon as your live payment URL is set.';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceSeek V20 PRO — Choose Your Region (India / Global)</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+  <meta name="description" content="Official FaceSeek V20 PRO offline face & video search for Windows. Choose India Edition (INR) or Global Edition (USD)." />
+  <meta property="og:title" content="FaceSeek V20 PRO — Find Any Face. Offline." />
+  <meta property="og:description" content="Choose India Edition (₹ INR) or Global Edition ($ USD). Free Trial + Full PRO offline Windows software." />
+  <meta property="og:image" content="./assets/wedding_match_result.jpg" />
+  <meta name="theme-color" content="#F0EFF4" />
+  <style>
+    :root {
+      --bg: #F0EFF4; --card: #FFFFFF; --ink: #0B0C10; --muted: #5C6170;
+      --border: rgba(11, 12, 16, 0.09); --shadow: 0 24px 60px rgba(18, 22, 34, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(900px 480px at 15% 10%, rgba(251, 191, 36, 0.14), transparent 60%),
+        radial-gradient(900px 480px at 85% 90%, rgba(59, 130, 246, 0.14), transparent 60%),
+        var(--bg);
+    }
+    .wrap { max-width: 900px; width: 100%; text-align: center; }
+    .brand { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 10px; }
+    .sub { font-size: clamp(14.5px, 2.2vw, 17px); color: var(--muted); max-width: 560px; margin: 0 auto 34px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; text-align: left; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px; padding: 30px 26px;
+      text-decoration: none; color: inherit; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 32px 70px rgba(18, 22, 34, 0.14); }
+    .card.in:hover { border-color: #D97706; }
+    .card.gl:hover { border-color: #1D4ED8; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 6px 13px;
+      border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .in .badge { background: #FEF3C7; color: #92400E; }
+    .gl .badge { background: #DBEAFE; color: #1E40AF; }
+    .card h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .card p { font-size: 14px; line-height: 1.55; color: var(--muted); flex: 1; }
+    .meta { font-size: 12.5px; color: var(--ink); font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta span { background: #F4F4F8; border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; }
+    .cta {
+      margin-top: 8px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 20px; border-radius: 12px; font-size: 14.5px; font-weight: 700; color: #FFFFFF;
+    }
+    .in .cta { background: linear-gradient(135deg, #0F172A, #B45309); }
+    .gl .cta { background: #1E2128; }
+    .foot { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">• FaceSeek <span style="font-size:0.42em;vertical-align:middle;background:#1E2128;color:#fff;padding:5px 10px;border-radius:999px;letter-spacing:0.08em;">V20 PRO</span></div>
+    <p class="sub">100% offline Windows face &amp; video search. Choose your dedicated storefront — completely separate experience, pricing, and instant download.</p>
+
+    <div class="grid">
+      <a class="card in" href="./india.html">
+        <span class="badge">🇮🇳 INDIA EDITION</span>
+        <h2>FaceSeek India</h2>
+        <p>शादी, वेडिंग स्टूडियो, फोटो एडिटर और सिक्योरिटी टीमों के लिए। UPI, Google Pay, PhonePe व कार्ड सपोर्ट — बिना किसी विदेशी करेंसी झंझट के।</p>
+        <div class="meta">
+          <span>₹ INR Pricing</span>
+          <span>Free Trial ₹0</span>
+          <span>PRO ₹999 (60% OFF)</span>
+        </div>
+        <div class="cta">Enter India Website →</div>
+      </a>
+
+      <a class="card gl" href="./global.html">
+        <span class="badge">🌍 GLOBAL EDITION</span>
+        <h2>FaceSeek International</h2>
+        <p>Built for worldwide wedding photographers, film editors, archives, and security teams. Pure English interface, USD pricing, and instant offline activation.</p>
+        <div class="meta">
+          <span>$ USD Pricing</span>
+          <span>Free Trial $0</span>
+          <span>PRO $19 (60% OFF)</span>
+        </div>
+        <div class="cta">Enter Global Website →</div>
+      </a>
+    </div>
+
+    <div class="foot">
+      Publisher: Internet Mania World Store • Support: <a href="mailto:internetmaniaworldstore@gmail.com" style="color:var(--ink);font-weight:600;text-decoration:none;">internetmaniaworldstore@gmail.com</a><br />
+      Works on any Windows 10/11 PC • Zero cloud photo uploads
+    </div>
+  </main>
+</body>
+</html>
