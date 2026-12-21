@@ -3,95 +3,2001 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FaceSeek V20 PRO — Choose Your Region (India / Global)</title>
+  <title>FaceSeek V20 PRO — Official Offline Face &amp; Video Search</title>
   <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
-  <meta name="description" content="Official FaceSeek V20 PRO offline face & video search for Windows. Choose India Edition (INR) or Global Edition (USD)." />
+  <meta name="description" content="Official FaceSeek V20 PRO website by Internet Mania World Store. Private offline Windows face search across wedding photos, group shots, and MP4/CCTV videos. Free 50-file + 1-min video trial." />
   <meta property="og:title" content="FaceSeek V20 PRO — Find Any Face. Offline." />
-  <meta property="og:description" content="Choose India Edition (₹ INR) or Global Edition ($ USD). Free Trial + Full PRO offline Windows software." />
+  <meta property="og:description" content="100% offline Windows face search for wedding studios, editors, and security teams. Try the free 50-file + 1-min video trial before buying." />
+  <meta property="og:type" content="website" />
   <meta property="og:image" content="./assets/wedding_match_result.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F0EFF4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F0EFF4; --card: #FFFFFF; --ink: #0B0C10; --muted: #5C6170;
-      --border: rgba(11, 12, 16, 0.09); --shadow: 0 24px 60px rgba(18, 22, 34, 0.08);
+      --bg: #f0eff4;
+      --bg-alt: #e6e5ee;
+      --surface: #ffffff;
+      --surface-soft: #e3e3ec;
+      --ink: #0b0c10;
+      --ink-soft: #4c5060;
+      --ink-muted: #767a8a;
+      --charcoal: #1e2128;
+      --charcoal-hover: #0a0b0e;
+      --accent: #1d4ed8;
+      --accent-green: #16a34a;
+      --border: rgba(11, 12, 16, 0.085);
+      --border-strong: rgba(11, 12, 16, 0.16);
+      --radius-card: 22px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 20px 55px rgba(18, 22, 34, 0.075);
+      --shadow-hover: 0 34px 78px rgba(18, 22, 34, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
-      min-height: 100vh; font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 28px 18px;
       background:
-        radial-gradient(900px 480px at 15% 10%, rgba(251, 191, 36, 0.14), transparent 60%),
-        radial-gradient(900px 480px at 85% 90%, rgba(59, 130, 246, 0.14), transparent 60%),
+        radial-gradient(980px 560px at 84% -6%, rgba(203, 210, 245, 0.72), transparent 60%),
+        radial-gradient(820px 520px at 4% 22%, rgba(220, 218, 242, 0.58), transparent 65%),
         var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    .wrap { max-width: 900px; width: 100%; text-align: center; }
-    .brand { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 10px; }
-    .sub { font-size: clamp(14.5px, 2.2vw, 17px); color: var(--muted); max-width: 560px; margin: 0 auto 34px; line-height: 1.55; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; text-align: left; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px; padding: 30px 26px;
-      text-decoration: none; color: inherit; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+
+    body.no-scroll { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+
+    /* Ambient floating cursor aura (Lusion-style depth) */
+    .cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.11) 0%, rgba(16, 185, 129, 0.05) 42%, transparent 72%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      will-change: transform;
+      opacity: 0.9;
     }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 32px 70px rgba(18, 22, 34, 0.14); }
-    .card.in:hover { border-color: #D97706; }
-    .card.gl:hover { border-color: #1D4ED8; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 6px 13px;
-      border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, #1e2128, #2563eb, #10b981);
+      z-index: 120; pointer-events: none;
     }
-    .in .badge { background: #FEF3C7; color: #92400E; }
-    .gl .badge { background: #DBEAFE; color: #1E40AF; }
-    .card h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .card p { font-size: 14px; line-height: 1.55; color: var(--muted); flex: 1; }
-    .meta { font-size: 12.5px; color: var(--ink); font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; }
-    .meta span { background: #F4F4F8; border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; }
-    .cta {
-      margin-top: 8px; display: inline-flex; align-items: center; justify-content: center;
-      padding: 13px 20px; border-radius: 12px; font-size: 14.5px; font-weight: 700; color: #FFFFFF;
+
+    .cursor-pill {
+      position: fixed; top: 0; left: 0;
+      padding: 9px 15px; border-radius: var(--radius-pill);
+      background: rgba(18, 20, 26, 0.92); color: #fff;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      pointer-events: none; z-index: 200;
+      transform: translate(-50%, -50%) scale(0.5); opacity: 0;
+      transition: opacity 0.2s var(--ease), transform 0.22s var(--ease);
+      white-space: nowrap; backdrop-filter: blur(8px);
     }
-    .in .cta { background: linear-gradient(135deg, #0F172A, #B45309); }
-    .gl .cta { background: #1E2128; }
-    .foot { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+    .cursor-pill.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    /* Header matching lusion.co screenshot */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px clamp(18px, 4vw, 44px);
+      display: flex; align-items: center; justify-content: space-between;
+      pointer-events: none;
+      transition: background 0.3s var(--ease), backdrop-filter 0.3s var(--ease), padding 0.3s var(--ease);
+    }
+    .site-header.scrolled {
+      padding: 13px clamp(18px, 4vw, 44px);
+      background: rgba(240, 239, 244, 0.74);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(11, 12, 16, 0.06);
+    }
+    .brand-mark, .header-controls { pointer-events: auto; }
+    .brand-mark {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(20px, 2vw, 25px); letter-spacing: -0.05em;
+      color: var(--ink); display: inline-flex; align-items: center; gap: 9px;
+      transition: opacity 0.2s ease;
+    }
+    .brand-mark:hover { opacity: 0.7; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: inline-block; }
+
+    .curr-mini {
+      height: 44px; padding: 0 12px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(11, 12, 16, 0.08);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--ink); transition: background 0.2s ease, transform 0.2s var(--ease);
+      white-space: nowrap;
+    }
+    .curr-mini:hover { background: #fff; transform: translateY(-1px); }
+    .offer-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 22px; border-radius: 18px;
+      background: linear-gradient(100deg, #1e2128 0%, #172554 100%);
+      color: #f8fafc; margin-bottom: 24px;
+      box-shadow: 0 14px 36px rgba(18, 22, 34, 0.12);
+    }
+    .offer-pill {
+      padding: 5px 11px; border-radius: var(--radius-pill);
+      background: #4ade80; color: #052e16;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .price-strike {
+      font-family: var(--font-mono); font-size: 14px; color: var(--ink-muted);
+      text-decoration: line-through; margin-right: 8px; font-weight: 500;
+    }
+    .price-card.featured .price-strike { color: rgba(255, 255, 255, 0.52); }
+    .header-controls { display: flex; align-items: center; gap: 10px; }
+
+    .sound-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface-soft); border: 1px solid rgba(11, 12, 16, 0.05);
+      display: grid; place-items: center;
+      transition: background 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+    .sound-btn:hover { background: #d9d9e4; transform: translateY(-1px) scale(1.04); }
+    .sound-line { width: 14px; height: 2px; border-radius: 2px; background: var(--ink); display: block; }
+    .sound-bars { display: none; align-items: flex-end; gap: 2.5px; height: 14px; }
+    .sound-bars i { width: 2.5px; background: var(--ink); border-radius: 2px; display: block; animation: eq 0.9s ease-in-out infinite; }
+    .sound-bars i:nth-child(1) { height: 6px; }
+    .sound-bars i:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+    .sound-bars i:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+    .sound-btn.active { background: #fff; box-shadow: 0 6px 20px rgba(11, 12, 16, 0.09); }
+    .sound-btn.active .sound-line { display: none; }
+    .sound-btn.active .sound-bars { display: flex; }
+    @keyframes eq { 0%,100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+
+    .pill-btn {
+      height: 44px; padding: 0 22px; border-radius: var(--radius-pill);
+      font-family: var(--font-display); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: transform 0.24s var(--ease), background 0.24s var(--ease), box-shadow 0.24s var(--ease);
+      white-space: nowrap;
+    }
+    .pill-btn:hover { transform: translateY(-1.5px); }
+    .pill-dark { background: var(--charcoal); color: #fff; box-shadow: 0 10px 26px rgba(18, 22, 32, 0.16); }
+    .pill-dark:hover { background: var(--charcoal-hover); box-shadow: 0 16px 34px rgba(18, 22, 32, 0.25); }
+    .pill-dark .dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; transition: transform 0.24s var(--ease), background 0.24s var(--ease); }
+    .pill-dark:hover .dot { transform: scale(1.6); background: #4ade80; }
+    .pill-light { background: var(--surface-soft); color: var(--ink); border: 1px solid rgba(11, 12, 16, 0.05); }
+    .pill-light:hover { background: #d6d6e4; }
+    .menu-dots { display: inline-flex; align-items: center; gap: 4px; }
+    .menu-dots i { width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--ink); display: block; transition: transform 0.25s var(--ease); }
+    .pill-light:hover .menu-dots i:first-child { transform: translateX(-2px); }
+    .pill-light:hover .menu-dots i:last-child { transform: translateX(2px); }
+
+    main { position: relative; z-index: 1; }
+    .container { width: min(1420px, 100%); margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+    /* Hero */
+    .hero { position: relative; min-height: 92vh; padding: 118px 0 60px; display: flex; align-items: center; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(28px, 4.6vw, 68px); align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.78); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+      margin-bottom: 24px; backdrop-filter: blur(8px);
+    }
+    .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16); }
+
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(46px, 6.2vw, 92px); line-height: 0.96;
+      letter-spacing: -0.045em; color: var(--ink); margin-bottom: 22px;
+    }
+    .hero h1 .muted { color: #676c80; }
+    .hero-lead { font-size: clamp(16px, 1.32vw, 19.5px); line-height: 1.6; color: var(--ink-soft); max-width: 560px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .cta-primary {
+      padding: 15px 28px; border-radius: var(--radius-pill);
+      background: var(--charcoal); color: #fff; font-family: var(--font-display);
+      font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 14px 32px rgba(18, 22, 32, 0.18);
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .cta-primary:hover { background: #090a0d; transform: translateY(-2px); box-shadow: 0 20px 38px rgba(18, 22, 32, 0.25); }
+    .cta-secondary {
+      padding: 15px 26px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.82); border: 1px solid var(--border-strong);
+      color: var(--ink); font-family: var(--font-display); font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 9px;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .cta-secondary:hover { background: #fff; transform: translateY(-2px); }
+    .hero-trust {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
+      color: var(--ink-muted); text-transform: uppercase;
+    }
+
+    /* Upgraded Interactive 3D Hero Stage */
+    .canvas-stage {
+      position: relative; aspect-ratio: 1 / 0.94; border-radius: 28px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 226, 244, 0.72) 55%, rgba(235, 234, 248, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 26px 70px rgba(32, 38, 66, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      overflow: hidden; cursor: crosshair;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out;
+    }
+    .canvas-stage canvas { width: 100%; height: 100%; display: block; }
+    .stage-hud {
+      position: absolute; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .stage-hud.top { top: 18px; }
+    .stage-hud.bottom { bottom: 18px; }
+    .hud-chip {
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.84); border: 1px solid rgba(11, 12, 16, 0.07);
+      backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 7px;
+    }
+    .hud-chip .gdot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 8px rgba(22, 163, 74, 0.6); }
+    .stage-hint {
+      position: absolute; bottom: 18px; right: 20px;
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: rgba(18, 20, 26, 0.9); color: #fff;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+      text-transform: uppercase; pointer-events: none;
+    }
+
+    /* Sections */
+    .section { padding: clamp(64px, 8vw, 110px) 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: clamp(32px, 4.5vw, 54px); }
+    .section-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
+    .section-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -0.04em; color: var(--ink); }
+    .section-desc { max-width: 450px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; }
+
+    /* Signature 2-Column 3D Tilt Showcase Grid */
+    .showcase-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 3.2vw, 46px) clamp(22px, 2.5vw, 36px);
+      perspective: 1400px;
+    }
+    .work-card { display: flex; flex-direction: column; text-align: left; width: 100%; }
+    .work-media {
+      position: relative; width: 100%; aspect-ratio: 1200 / 760;
+      border-radius: var(--radius-card); overflow: hidden; background: #141720;
+      box-shadow: var(--shadow-soft);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.24s ease-out, box-shadow 0.45s var(--ease);
+    }
+    .work-media img, .work-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.65s var(--ease); }
+    .live-pill {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      padding: 5px 11px; border-radius: var(--radius-pill);
+      background: rgba(12, 16, 22, 0.82); border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #dcfce7; font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; backdrop-filter: blur(8px); pointer-events: none;
+    }
+    .work-glare {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 62%);
+      transition: opacity 0.28s ease;
+    }
+    .work-card:hover .work-media { box-shadow: var(--shadow-hover); }
+    .work-card:hover .work-media img, .work-card:hover .work-media video { transform: scale(1.045); }
+    .work-card:hover .work-glare { opacity: 1; }
+    .work-meta { margin-top: 18px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+    .work-title-row { margin-top: 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .work-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.2vw, 46px); letter-spacing: -0.035em; line-height: 1.08; color: var(--ink); transition: transform 0.35s var(--ease), color 0.25s ease; }
+    .work-card:hover .work-title { transform: translateX(4px); color: var(--accent); }
+    .work-arrow { font-family: var(--font-mono); font-size: 18px; color: var(--ink-muted); transition: transform 0.35s var(--ease), color 0.25s ease; }
+    .work-card:hover .work-arrow { transform: translate(3px, -3px); color: var(--ink); }
+
+    /* Official Launch Film Cinema Card */
+    .film-shell {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #12151c;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 30px 80px rgba(18, 22, 34, 0.14);
+      aspect-ratio: 16 / 9;
+    }
+    .film-shell video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #f0eff4;
+    }
+    /* Capture → Scan → Match Story Strip */
+    .story-shell {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 28px; padding: clamp(22px, 3.2vw, 38px);
+      box-shadow: var(--shadow-soft);
+      display: grid; grid-template-columns: 240px 1fr 1.25fr;
+      gap: clamp(18px, 2.8vw, 32px); align-items: center;
+    }
+    .story-step { display: flex; flex-direction: column; gap: 10px; }
+    .story-num { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--accent-green); text-transform: uppercase; }
+    .story-ref-box {
+      position: relative; border-radius: 18px; overflow: hidden;
+      aspect-ratio: 1 / 1; border: 2px solid var(--accent-green);
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.16);
+    }
+    .story-ref-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .story-mid {
+      padding: 20px; border-radius: 20px; background: var(--bg);
+      border: 1px solid var(--border); display: grid; gap: 12px;
+    }
+    .story-mid h3 { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.03em; }
+    .story-mid p { font-size: 14px; line-height: 1.58; color: var(--ink-soft); }
+    .pulse-bar { height: 6px; border-radius: 99px; background: var(--bg-alt); overflow: hidden; position: relative; }
+    .pulse-bar::after {
+      content: ""; position: absolute; inset: 0; width: 42%;
+      background: linear-gradient(90deg, transparent, #1d4ed8, #16a34a, transparent);
+      animation: slideBeam 2.2s ease-in-out infinite;
+    }
+    @keyframes slideBeam { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    .story-match-box {
+      position: relative; border-radius: 18px; overflow: hidden;
+      aspect-ratio: 1200 / 760; background: #10131a;
+      box-shadow: var(--shadow-soft);
+    }
+    .story-match-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .story-badge {
+      position: absolute; left: 14px; bottom: 14px;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      background: rgba(16, 18, 24, 0.88); color: #fff;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Interactive Lab */
+    .lab-shell {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 26px; padding: clamp(20px, 3vw, 36px);
+      box-shadow: var(--shadow-soft);
+    }
+    .lab-tabs { display: inline-flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill); background: var(--bg); margin-bottom: 28px; }
+    .lab-tab { padding: 10px 20px; border-radius: var(--radius-pill); font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--ink-soft); transition: all 0.25s var(--ease); }
+    .lab-tab.active { background: var(--charcoal); color: #fff; box-shadow: 0 6px 18px rgba(18, 22, 32, 0.14); }
+    .lab-panel { display: none; }
+    .lab-panel.active { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(20px, 3vw, 34px); align-items: start; }
+    .sim-screen { position: relative; border-radius: 18px; overflow: hidden; background: #0d1017; aspect-ratio: 1200 / 760; border: 1px solid rgba(11, 12, 16, 0.12); }
+    .sim-screen img, .sim-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scan-beam { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #35f09e, #fff, #35f09e, transparent); box-shadow: 0 0 22px #35f09e; top: 0%; opacity: 0; pointer-events: none; }
+    .sim-screen.scanning .scan-beam { opacity: 1; animation: sweep 1.8s ease-in-out infinite; }
+    @keyframes sweep { 0% { top: 4%; } 50% { top: 94%; } 100% { top: 4%; } }
+    .sim-badge { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: var(--radius-pill); background: rgba(10, 14, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.18); color: #eef4ff; font-family: var(--font-mono); font-size: 11px; backdrop-filter: blur(8px); }
+    .lab-controls { display: flex; flex-direction: column; gap: 16px; }
+    .field-label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .select-chip { padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 13px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s var(--ease); }
+    .select-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .select-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .progress-track { width: 100%; height: 8px; border-radius: 99px; background: var(--bg-alt); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1d4ed8, #16a34a); border-radius: 99px; transition: width 0.18s linear; }
+    .hit-list { display: flex; flex-direction: column; gap: 9px; max-height: 220px; overflow-y: auto; }
+    .hit-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; transition: border-color 0.2s ease, background 0.2s ease; }
+    .hit-item:hover { border-color: var(--ink); background: #fff; }
+    .hit-time { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
+    .hit-score { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-green); }
+    .file-drop { border: 1.5px dashed var(--border-strong); border-radius: 16px; padding: 18px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+    .file-drop input[type="file"] { width: 100%; font-size: 13px; }
+    .video-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .mini-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .mini-stat strong { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .mini-stat span { font-size: 11px; color: var(--ink-muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-sm { padding: 11px 18px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; transition: transform 0.2s var(--ease), background 0.2s ease; }
+    .btn-sm:hover { transform: translateY(-1px); }
+    .btn-sm-dark { background: var(--charcoal); color: #fff; }
+    .btn-sm-light { background: var(--surface-soft); color: var(--ink); }
+
+    /* Specs */
+    .specs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .spec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px 24px; box-shadow: 0 10px 30px rgba(18, 22, 34, 0.04); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+    .spec-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .spec-num { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-bottom: 18px; }
+    .spec-val { font-family: var(--font-display); font-size: clamp(23px, 2.1vw, 29px); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .spec-copy { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+    .trust-banner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; align-items: center; padding: clamp(26px, 3.5vw, 40px); border-radius: 24px; background: var(--charcoal); color: #f4f6fb; }
+    .trust-banner h3 { font-family: var(--font-display); font-size: clamp(24px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .trust-banner p { color: rgba(235, 239, 250, 0.78); line-height: 1.6; font-size: 15px; }
+    .trust-points { display: grid; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: #d6ffe8; }
+    .trust-points div { padding: 11px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.11); }
+
+    /* Accordion */
+    .accordion { display: flex; flex-direction: column; border-top: 1px solid var(--border-strong); }
+    .acc-item { border-bottom: 1px solid var(--border-strong); }
+    .acc-trigger { width: 100%; padding: 24px 4px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; transition: opacity 0.2s ease; }
+    .acc-trigger:hover { opacity: 0.76; }
+    .acc-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .acc-badge { padding: 5px 11px; border-radius: var(--radius-pill); background: var(--surface-soft); font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ink); }
+    .acc-badge.live { background: #dcfce7; color: #166534; }
+    .acc-title { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 500; letter-spacing: -0.025em; }
+    .acc-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--surface-soft); display: grid; place-items: center; font-family: var(--font-mono); font-size: 18px; flex-shrink: 0; transition: transform 0.28s var(--ease), background 0.28s ease; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); background: var(--charcoal); color: #fff; }
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.34s var(--ease); }
+    .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+    .acc-inner { overflow: hidden; }
+    .acc-content { padding: 0 4px 26px; color: var(--ink-soft); line-height: 1.65; font-size: 15px; max-width: 780px; }
+    .acc-content ul { padding-left: 18px; display: grid; gap: 6px; margin-top: 8px; }
+
+    /* Pricing */
+    .billing-switch { display: inline-flex; padding: 5px; border-radius: var(--radius-pill); background: var(--surface-soft); gap: 4px; }
+    .billing-opt { padding: 9px 18px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; color: var(--ink-soft); transition: all 0.24s var(--ease); }
+    .billing-opt.active { background: var(--surface); color: var(--ink); box-shadow: 0 4px 12px rgba(11, 12, 16, 0.08); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px 28px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(18, 22, 34, 0.04); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+    .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .price-card.featured { background: var(--charcoal); color: #fff; border-color: transparent; }
+    .price-tier { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
+    .price-card.featured .price-tier { color: #86efac; }
+    .price-amount { font-family: var(--font-display); font-size: clamp(38px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.04em; margin-bottom: 6px; }
+    .price-note { font-size: 13px; color: var(--ink-muted); margin-bottom: 22px; }
+    .price-card.featured .price-note { color: rgba(255, 255, 255, 0.68); }
+    .price-list { list-style: none; display: grid; gap: 11px; margin-bottom: 28px; flex: 1; font-size: 14px; color: var(--ink-soft); }
+    .price-card.featured .price-list { color: rgba(240, 244, 255, 0.88); }
+    .price-list li::before { content: "✓ "; color: var(--accent-green); font-weight: 700; }
+    .price-btn { width: 100%; padding: 14px 20px; border-radius: var(--radius-pill); background: var(--bg-alt); color: var(--ink); font-family: var(--font-display); font-size: 13px; font-weight: 600; transition: background 0.22s ease, transform 0.22s var(--ease); }
+    .price-btn:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+    .price-card.featured .price-btn { background: #fff; color: var(--ink); }
+    .price-card.featured .price-btn:hover { background: #86efac; color: #052e16; }
+
+    /* Footer */
+    .site-footer { padding: 72px 0 42px; border-top: 1px solid var(--border-strong); }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 42px; }
+    .footer-word { font-family: var(--font-display); font-size: clamp(54px, 11vw, 152px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.88; color: var(--ink); }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.04em; }
+
+    /* Overlay Menu, Modals & Drawer */
+    .overlay-menu {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(240, 239, 244, 0.96); backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px clamp(18px, 4vw, 44px) 36px;
+      opacity: 0; pointer-events: none; transform: translateY(-12px);
+      transition: opacity 0.34s var(--ease), transform 0.34s var(--ease);
+    }
+    .overlay-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .overlay-head { display: flex; justify-content: space-between; align-items: center; }
+    .overlay-links { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+    .overlay-links a { font-family: var(--font-display); font-size: clamp(36px, 6.2vw, 80px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; color: var(--ink); display: inline-flex; align-items: baseline; gap: 16px; transition: transform 0.25s var(--ease), color 0.2s ease; }
+    .overlay-links a span { font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); }
+    .overlay-links a:hover { transform: translateX(12px); color: var(--accent); }
+    .overlay-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--border-strong); }
+
+    .backdrop { position: fixed; inset: 0; z-index: 160; background: rgba(12, 14, 20, 0.56); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.28s var(--ease); }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .case-modal { position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -48%) scale(0.97); width: min(1040px, calc(100vw - 28px)); max-height: calc(100vh - 34px); overflow-y: auto; background: var(--bg); border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 32px 90px rgba(8, 10, 16, 0.32); z-index: 170; opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+    .case-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .case-modal-media { position: relative; aspect-ratio: 1200 / 640; overflow: hidden; background: #0d1017; }
+    .case-modal-media img, .case-modal-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--ink); font-size: 20px; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); }
+    .case-modal-body { padding: clamp(22px, 3.2vw, 36px); }
+    .case-modal-title { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 44px); font-weight: 500; letter-spacing: -0.035em; margin: 8px 0 12px; }
+    .case-modal-desc { color: var(--ink-soft); font-size: 15.5px; line-height: 1.65; margin-bottom: 22px; }
+    .case-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .case-spec { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .case-spec strong { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 3px; }
+    .case-spec span { font-size: 12px; color: var(--ink-muted); }
+    .case-nav-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border-strong); }
+
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100vw); background: var(--bg); z-index: 175; padding: 26px clamp(20px, 3vw, 32px) 32px; overflow-y: auto; box-shadow: -20px 0 60px rgba(8, 10, 16, 0.22); transform: translateX(102%); transition: transform 0.36s var(--ease); display: flex; flex-direction: column; gap: 20px; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border-strong); }
+    .drawer-head h2 { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.03em; }
+    .drawer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
+    .input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 14px; outline: none; transition: border-color 0.2s ease, background 0.2s ease; }
+    .input:focus { border-color: var(--ink); background: #fff; }
+    .input.mono { font-family: var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .status-msg { font-size: 12.5px; font-weight: 500; min-height: 18px; }
+    .status-msg.ok { color: #15803d; }
+    .status-msg.err { color: #b91c1c; }
+
+    .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); padding: 12px 20px; border-radius: var(--radius-pill); background: var(--charcoal); color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 14px 36px rgba(10, 12, 18, 0.26); opacity: 0; pointer-events: none; z-index: 250; transition: opacity 0.26s var(--ease), transform 0.26s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1060px) {
+      .hero-grid, .lab-panel.active, .trust-banner, .story-shell { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .story-ref-box { max-width: 240px; }
+    }
+    @media (max-width: 720px) {
+      .showcase-grid, .specs-grid, .case-specs, .video-meta-grid { grid-template-columns: 1fr; }
+      .pill-btn { height: 40px; padding: 0 15px; font-size: 11px; }
+      .sound-btn { width: 40px; height: 40px; }
+      .hero { min-height: auto; padding-top: 104px; }
+    }
+    @media (hover: none) { .cursor-pill, .cursor-aura { display: none !important; } }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand">• FaceSeek <span style="font-size:0.42em;vertical-align:middle;background:#1E2128;color:#fff;padding:5px 10px;border-radius:999px;letter-spacing:0.08em;">V20 PRO</span></div>
-    <p class="sub">100% offline Windows face &amp; video search. Choose your dedicated storefront — completely separate experience, pricing, and instant download.</p>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-pill" id="cursorPill">VIEW ↗</div>
 
-    <div class="grid">
-      <a class="card in" href="./india.html">
-        <span class="badge">🇮🇳 INDIA EDITION</span>
-        <h2>FaceSeek India</h2>
-        <p>शादी, वेडिंग स्टूडियो, फोटो एडिटर और सिक्योरिटी टीमों के लिए। UPI, Google Pay, PhonePe व कार्ड सपोर्ट — बिना किसी विदेशी करेंसी झंझट के।</p>
-        <div class="meta">
-          <span>₹ INR Pricing</span>
-          <span>Free Trial ₹0</span>
-          <span>PRO ₹999 (60% OFF)</span>
-        </div>
-        <div class="cta">Enter India Website →</div>
-      </a>
+  <!-- Minimalist Floating Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand-mark" aria-label="FACESEEK Home">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>FACESEEK</span>
+    </a>
 
-      <a class="card gl" href="./global.html">
-        <span class="badge">🌍 GLOBAL EDITION</span>
-        <h2>FaceSeek International</h2>
-        <p>Built for worldwide wedding photographers, film editors, archives, and security teams. Pure English interface, USD pricing, and instant offline activation.</p>
-        <div class="meta">
-          <span>$ USD Pricing</span>
-          <span>Free Trial $0</span>
-          <span>PRO $19 (60% OFF)</span>
-        </div>
-        <div class="cta">Enter Global Website →</div>
-      </a>
+    <div class="header-controls">
+      <button class="curr-mini" id="headerCurrBtn" type="button" title="Switch India INR / Global USD">
+        <span id="headerCurrLabel">₹ INR</span>
+      </button>
+
+      <button class="sound-btn" id="soundToggle" type="button" aria-label="Toggle UI Sound" aria-pressed="false" title="Toggle Audio">
+        <span class="sound-line" aria-hidden="true"></span>
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <button class="pill-btn pill-dark" id="openTrialBtn" type="button">
+        <span data-i18n="nav_trial">GET TRIAL</span>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+
+      <button class="pill-btn pill-light" id="openMenuBtn" type="button" aria-expanded="false" aria-controls="overlayMenu">
+        <span data-i18n="nav_menu">MENU</span>
+        <span class="menu-dots" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Overlay Menu -->
+  <div class="overlay-menu" id="overlayMenu" aria-hidden="true">
+    <div class="overlay-head">
+      <div class="brand-mark"><span class="brand-dot"></span><span>FACESEEK</span></div>
+      <button class="pill-btn pill-dark" id="closeMenuBtn" type="button">
+        <span data-i18n="close_label">CLOSE</span><span>×</span>
+      </button>
     </div>
 
-    <div class="foot">
-      Publisher: Internet Mania World Store • Support: <a href="mailto:internetmaniaworldstore@gmail.com" style="color:var(--ink);font-weight:600;text-decoration:none;">internetmaniaworldstore@gmail.com</a><br />
-      Works on any Windows 10/11 PC • Zero cloud photo uploads
+    <nav class="overlay-links" aria-label="Main navigation">
+      <a href="#film" data-menu-link><span>01</span><em style="font-style:normal" data-i18n="menu_film">Launch Film</em></a>
+      <a href="#showcase" data-menu-link><span>02</span><em style="font-style:normal" data-i18n="menu_showcase">Showcase</em></a>
+      <a href="#story" data-menu-link><span>03</span><em style="font-style:normal" data-i18n="menu_story">Capture to Match</em></a>
+      <a href="#lab" data-menu-link><span>04</span><em style="font-style:normal" data-i18n="menu_lab">Interactive Lab</em></a>
+      <a href="#specs" data-menu-link><span>05</span><em style="font-style:normal" data-i18n="menu_specs">Engine Specs</em></a>
+      <a href="#updates" data-menu-link><span>06</span><em style="font-style:normal" data-i18n="menu_updates">Updates</em></a>
+      <a href="#pricing" data-menu-link><span>07</span><em style="font-style:normal" data-i18n="menu_pricing">Pricing</em></a>
+      <a href="#faq" data-menu-link><span>08</span><em style="font-style:normal" data-i18n="menu_faq">FAQ</em></a>
+    </nav>
+
+    <div class="overlay-foot">
+      <div class="btn-row">
+        <button class="btn-sm btn-sm-dark" id="langEnBtn" type="button">English</button>
+        <button class="btn-sm btn-sm-light" id="langHiBtn" type="button">हिन्दी</button>
+        <button class="btn-sm btn-sm-light" data-copy-email type="button">Copy Support Email</button>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">
+        internetmaniaworldstore@gmail.com • Official Launch 01 Jan 2027
+      </div>
     </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero with Upgraded 3D Biometric Orb + Particle Ribbon -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">V20 PRO • 100% OFFLINE WINDOWS AI • LAUNCH 01 JAN 2027</span>
+          </div>
+
+          <h1 id="heroHeadline">
+            Find any face.<br />
+            <span class="muted">Across every frame.</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Powered by our proprietary Neural Vision Engine, built for wedding studios, editors, and archive teams. Locate one reference face across thousands of photos, crowded group shots, and long videos with exact timestamps — zero cloud upload.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#film" class="cta-primary" data-cursor="PLAY FILM ▶">
+              <span data-i18n="cta_film">▶ Watch Launch Film</span>
+            </a>
+            <a href="#showcase" class="cta-secondary" data-cursor="EXPLORE ↓">
+              <span data-i18n="cta_explore">Explore Showcase</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span>● Full Native 100% Resolution</span>
+            <span>● Zero Cloud / Zero Upload</span>
+            <span>● Secure Offline Studio License</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage" aria-label="Interactive 3D Neural Vision Field">
+          <canvas id="heroCanvas"></canvas>
+          <div class="stage-hud top">
+            <div class="hud-chip"><span class="gdot"></span><span>NEURAL VISION ENGINE</span></div>
+            <div class="hud-chip" id="scanCoord">LOCK 00.0°</div>
+          </div>
+          <div class="stage-hud bottom">
+            <div class="hud-chip" id="meshStatus">3D FIELD • MOVE CURSOR</div>
+          </div>
+          <div class="stage-hint">CLICK TO PULSE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official 28s Commercial Launch Film -->
+    <section class="section" id="film" style="padding-top:24px">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="film_kicker">OFFICIAL PRODUCT FILM • SOUND ON</div>
+            <h2 class="section-title" data-i18n="film_title">See FaceSeek in action.</h2>
+          </div>
+          <p class="section-desc" data-i18n="film_desc">
+            From unsorted studio chaos to instant offline face sorting and live video tracking — watch the complete V20 PRO commercial launch film.
+          </p>
+        </div>
+
+        <div class="film-shell reveal" data-cursor="WATCH FILM">
+          <video controls playsinline preload="metadata" poster="./assets/videos/commercial_poster.jpg">
+            <source src="./assets/videos/FaceSeek_V20_Commercial_Launch.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Rounded Editorial Showcase Grid with 3D Tilt & Glare -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="sc_kicker">SELECTED MODULES • CLICK ANY CARD</div>
+            <h2 class="section-title" data-i18n="sc_title">Built for real archives.</h2>
+          </div>
+          <p class="section-desc" data-i18n="sc_desc">
+            Every card below opens an interactive case study showing how FaceSeek V20 PRO processes real wedding photos, night footage, packed groups, and long timelines right on your own PC.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <button class="work-card reveal" type="button" data-case="0" data-cursor="LIVE VIDEO ↗">
+            <div class="work-media" data-tilt>
+              <video src="./assets/videos/demo_wedding_tracked.mp4" poster="./assets/card_wedding_laptop.jpg" autoplay muted loop playsinline preload="auto"></video>
+              <span class="live-pill">● LIVE TRACKING DEMO</span>
+              <span class="work-glare" aria-hidden="true"></span>
+            </div>
+            <div class="work-meta">LIVE MOTION • WEDDING ARCHIVE • ZERO UPLOAD</div>
+            <div class="work-title-row">
+              <span class="work-title">Wedding Archive</span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </button>
+
+          <button class="work-card reveal" type="button" data-case="1" data-cursor="LIVE VIDEO ↗">
+            <div class="work-media" data-tilt>
+              <video src="./assets/videos/demo_cctv_tracked.mp4" poster="./assets/card_cctv_night.jpg" autoplay muted loop playsinline preload="auto"></video>
+              <span class="live-pill">● LIVE TRACKING DEMO</span>
+              <span class="work-glare" aria-hidden="true"></span>
+            </div>
+            <div class="work-meta">NEURAL VISION • ALL-FRAMES • NIGHT ARCHIVE</div>
+            <div class="work-title-row">
+              <span class="work-title">Smart City CCTV</span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </button>
+
+          <button class="work-card reveal" type="button" data-case="2" data-cursor="CASE 03 ↗">
+            <div class="work-media" data-tilt>
+              <img src="./assets/card_group_tiles.jpg" alt="Group Photo Mode deep tile scan locking onto nine wedding guests in one photo" loading="lazy" />
+              <span class="work-glare" aria-hidden="true"></span>
+            </div>
+            <div class="work-meta">GROUP PHOTO MODE • 2×2 DEEP TILE SCAN • FULL NATIVE</div>
+            <div class="work-title-row">
+              <span class="work-title">Deep Group Tiles</span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </button>
+
+          <button class="work-card reveal" type="button" data-case="3" data-cursor="CASE 04 ↗">
+            <div class="work-media" data-tilt>
+              <img src="./assets/card_video_timeline.jpg" alt="Video timestamp timeline marking exact match sightings inside a wedding recording" loading="lazy" />
+              <span class="work-glare" aria-hidden="true"></span>
+            </div>
+            <div class="work-meta">1 FPS / 2 FPS / ALL FRAMES • SMART CACHE • TIMECODES</div>
+            <div class="work-title-row">
+              <span class="work-title">Video Timestamp Lab</span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Wedding Capture → Scan → Match Visual Story -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="st_kicker">WORKFLOW IN ACTION • WEDDING EXAMPLE</div>
+            <h2 class="section-title" data-i18n="st_title">One portrait. Every moment found.</h2>
+          </div>
+          <p class="section-desc" data-i18n="st_desc">
+            From capturing a single clear reference photo to delivering every matching wedding shot in minutes — completely offline inside FaceSeek V20 PRO.
+          </p>
+        </div>
+
+        <div class="story-shell reveal">
+          <div class="story-step">
+            <span class="story-num">01 / Reference Captured</span>
+            <div class="story-ref-box">
+              <img src="./assets/wedding_ref_capture.jpg" alt="Captured bride reference portrait" />
+            </div>
+            <div style="font-size:13px;color:var(--ink-soft)">Drop one clear portrait from phone or DSLR.</div>
+          </div>
+
+          <div class="story-mid">
+            <span class="story-num">02 / Neural Vision Scan</span>
+            <h3>Private offline matching</h3>
+            <p>
+              Our proprietary high-recall vision core scans thousands of full-resolution photos and multi-hour videos locally on your PC — catching side angles, warm lights, and back-row faces.
+            </p>
+            <div class="pulse-bar" aria-hidden="true"></div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">
+              <span>FULL NATIVE 100%</span>
+              <span style="color:var(--accent-green);font-weight:700">0 MB UPLOADED</span>
+            </div>
+          </div>
+
+          <div class="story-step">
+            <span class="story-num">03 / Exact Match Delivered</span>
+            <div class="story-match-box">
+              <img src="./assets/wedding_match_result.jpg" alt="Bride matched accurately in a crowded wedding reception photo" />
+              <div class="story-badge">✓ MATCH LOCKED • 95.8% • EXPORT READY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working Interactive Browser Lab -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="lab_kicker">INTERACTIVE PREVIEW • ZERO SERVER UPLOAD</div>
+            <h2 class="section-title" data-i18n="lab_title">Test the workflow now.</h2>
+          </div>
+          <p class="section-desc" data-i18n="lab_desc">
+            Try our simulated frame scan or load a 1–3 minute local MP4 right in your browser to bookmark timestamps and generate a verified demo ticket. Files never leave your computer.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" role="tablist" aria-label="Lab modes">
+            <button class="lab-tab active" role="tab" aria-selected="true" data-lab-tab="sim" type="button">Scan Simulator</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-lab-tab="local" type="button">Local 1–3 Min Video Preview</button>
+          </div>
+
+          <div class="lab-panel active" id="panel-sim">
+            <div class="sim-screen" id="simScreen">
+              <video id="simVideo" src="./assets/videos/demo_wedding_tracked.mp4" poster="./assets/card_wedding_laptop.jpg" autoplay muted loop playsinline></video>
+              <img id="simImage" src="./assets/card_group_tiles.jpg" alt="Simulated scan target preview" style="display:none" />
+              <div class="scan-beam" aria-hidden="true"></div>
+              <div class="sim-badge" id="simBadge">READY • LIVE VIDEO DEMO</div>
+            </div>
+
+            <div class="lab-controls">
+              <div>
+                <span class="field-label">1. Scenario</span>
+                <div class="chip-row" id="scenarioChips">
+                  <button class="select-chip active" data-scenario="wedding" type="button">Wedding Stage</button>
+                  <button class="select-chip" data-scenario="cctv" type="button">Night Plaza CCTV</button>
+                  <button class="select-chip" data-scenario="group" type="button">Garden Group 2×2</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">2. Precision Mode</span>
+                <div class="chip-row" id="modeChips">
+                  <button class="select-chip" data-mode="1 FPS Fast" type="button">1 FPS Fast</button>
+                  <button class="select-chip active" data-mode="2 FPS Balanced" type="button">2 FPS Balanced</button>
+                  <button class="select-chip" data-mode="All Frames Max" type="button">All Frames Max</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft)">
+                  <span id="scanLabel">STANDBY</span>
+                  <span id="scanPct">0%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="scanProgress"></div></div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-sm btn-sm-dark" id="runScanBtn" type="button">▶ Run Local Scan</button>
+                <button class="btn-sm btn-sm-light" id="exportSimBtn" type="button">↓ Download Report (.txt)</button>
+              </div>
+
+              <div>
+                <span class="field-label">Detected Timestamps (Demo Output)</span>
+                <div class="hit-list" id="hitList">
+                  <div class="hit-item">
+                    <span>Click <strong>Run Local Scan</strong> to inspect timestamp hits</span>
+                    <span class="hit-score">IDLE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-panel" id="panel-local">
+            <div class="sim-screen" style="background:#10131a">
+              <video id="localVideo" controls playsinline poster="./assets/card_video_timeline.jpg"></video>
+              <div class="sim-badge" id="localBadge">LOCAL ONLY • 0 BYTES UPLOADED</div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="file-drop">
+                <span class="field-label" style="margin-bottom:0">Load any local MP4 / WebM / MOV (stays on your PC)</span>
+                <input type="file" id="localVideoInput" accept="video/*" />
+                <div style="font-size:12px;color:var(--ink-muted)">Tip: Ideal for previewing a 1–3 minute clip or a real Google Flow/Veo promo clip locally in seconds.</div>
+              </div>
+
+              <div class="video-meta-grid">
+                <div class="mini-stat"><strong id="vidFile">—</strong><span>Clip Name</span></div>
+                <div class="mini-stat"><strong id="vidDur">—</strong><span>Duration</span></div>
+                <div class="mini-stat"><strong id="vidSize">—</strong><span>Local Size</span></div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-sm btn-sm-dark" id="addMarkerBtn" type="button">+ Bookmark Current Time</button>
+                <button class="btn-sm btn-sm-light" id="downloadTicketBtn" type="button">↓ Download Demo Ticket</button>
+              </div>
+
+              <div>
+                <span class="field-label">Saved Clip Bookmarks</span>
+                <div class="hit-list" id="markerList">
+                  <div class="hit-item">
+                    <span>No bookmarks yet. Pause the video and click <strong>+ Bookmark</strong>.</span>
+                    <span class="hit-time">00:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand-Safe Proprietary Specs & Trust -->
+    <section class="section" id="specs">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">PROPRIETARY ARCHITECTURE • V20 PRO</div>
+            <h2 class="section-title">Accuracy first. Never rushed.</h2>
+          </div>
+          <p class="section-desc">
+            Designed around real recall and privacy — tuned to run smoothly on standard 8GB RAM Windows laptops without requiring cloud GPUs or internet access.
+          </p>
+        </div>
+
+        <div class="specs-grid reveal">
+          <div class="spec-card">
+            <div class="spec-num">01 / CLARITY</div>
+            <div class="spec-val">Full Native 100%</div>
+            <p class="spec-copy">Scans photos at full resolution by default instead of silently shrinking files and losing distant wedding or event faces.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-num">02 / CROWDS</div>
+            <div class="spec-val">Deep Tile Scan</div>
+            <p class="spec-copy">Smart overlapping multi-tile analysis isolates small back-row faces cleanly across packed group photography.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-num">03 / VIDEO</div>
+            <div class="spec-val">Zero-Loss Scanner</div>
+            <p class="spec-copy">Pick 1 FPS, 2 FPS, or All Frames precision for exact HH:MM:SS sighting timestamps without skipping critical moments.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-num">04 / SECURITY</div>
+            <div class="spec-val">Offline License Vault</div>
+            <p class="spec-copy">Hardware-bound offline activation with built-in engine integrity checks and isolated smart caching for instant re-scans.</p>
+          </div>
+        </div>
+
+        <div class="trust-banner reveal">
+          <div>
+            <h3>Official website. Zero pushy WhatsApp spam.</h3>
+            <p>
+              Real software earns trust through proof, not cold messages. Download the free 50-file + 1-minute video trial, inspect matching results on your own PC first, and receive your Purchase Kit cleanly by email whenever you are ready.
+            </p>
+          </div>
+          <div class="trust-points">
+            <div>✓ Free Trial: 50 Files &amp; First 01:00 Video</div>
+            <div>✓ 100% Offline • Client Media Stays On Your PC</div>
+            <div>✓ Official Email Support: internetmaniaworldstore@gmail.com</div>
+            <div>✓ Verified Checkout &amp; Hardware-Bound Key</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand-Safe Updates / Changelog -->
+    <section class="section" id="updates">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">RELEASE HISTORY • LIVING ROADMAP</div>
+            <h2 class="section-title">Updates &amp; changelog.</h2>
+          </div>
+          <p class="section-desc">
+            Every future update of FaceSeek will be logged cleanly here so studios always know what improved before upgrading.
+          </p>
+        </div>
+
+        <div class="accordion reveal" id="updatesAccordion">
+          <div class="acc-item open">
+            <button class="acc-trigger" type="button" aria-expanded="true">
+              <div class="acc-title-wrap">
+                <span class="acc-badge live">LATEST • DEC 2026</span>
+                <span class="acc-title">FaceSeek V20 PRO — Luminous Studio UI &amp; Neural Vision Engine</span>
+              </div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              <ul>
+                <li>Brand-new minimalist lavender-grey studio desktop interface matching our official website.</li>
+                <li>Full Native 100% scan clarity enabled by default for maximum real-world recall.</li>
+                <li>Group Photo Mode (overlapping deep tile scan) for packed wedding and crowd photography.</li>
+                <li>Video precision modes: 1 FPS, 2 FPS, and All Frames with zero-loss frame scanning.</li>
+                <li>Smart precision caching so repeated folder searches finish almost instantly.</li>
+                <li>Built-in integrity protection and hardware-bound offline license activation.</li>
+              </ul>
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap">
+                <span class="acc-badge">Q1 2027 • 1-YR UPDATES PLAN</span>
+                <span class="acc-title">V21 Roadmap — Batch Multi-Target, CSV Sheet &amp; Auto Folders</span>
+              </div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              <ul>
+                <li>Search multiple VIP, family, or event portraits together in a single overnight pass.</li>
+                <li>One-click Auto Person Folder organizer + sortable Studio CSV sighting reports.</li>
+                <li>Smart Duplicate Photo Cleaner for massive wedding drives.</li>
+                <li>All V21 updates are included free inside the <strong>With 1-Yr Updates</strong> license plan.</li>
+              </ul>
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap">
+                <span class="acc-badge">MID 2027 • PLANNED</span>
+                <span class="acc-title">V22 Roadmap — Optional GPU Turbo &amp; Timeline Markers Export</span>
+              </div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              Direct XML/marker export for video editors plus optional GPU acceleration on supported workstations while preserving identical 100% recall accuracy on standard laptops.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap">
+                <span class="acc-badge">ARCHIVED</span>
+                <span class="acc-title">V18–V19 Foundation — Proprietary Photo &amp; Video Vision Core</span>
+              </div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              Original desktop foundation built by Internet Mania World Store supporting local photo folders and frame-by-frame video matching with high real-world recall. Preserved safely alongside V20 PRO.
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">TRANSPARENT LICENSING</div>
+            <h2 class="section-title">Simple one-time plans.</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <div class="billing-switch" role="group" aria-label="Region currency">
+              <button class="billing-opt active" data-currency="inr" type="button">India (₹)</button>
+              <button class="billing-opt" data-currency="usd" type="button">Global ($)</button>
+            </div>
+            <div class="billing-switch" role="group" aria-label="License view">
+              <button class="billing-opt active" data-plan-mode="single" type="button">Launch One-Time</button>
+              <button class="billing-opt" data-plan-mode="care" type="button">With 1-Yr Updates</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-strip reveal">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+            <span class="offer-pill">🎄 CHRISTMAS → NEW YEAR 60% OFF</span>
+            <span style="font-size:14px;font-weight:500">Use code <strong style="font-family:var(--font-mono);color:#86efac">NEWARRIVAL</strong> • First <strong>100 downloaders</strong> get free Studio Delivery Templates + Priority Setup!</span>
+          </div>
+          <button class="btn-sm btn-sm-light" id="applyCouponQuickBtn" type="button" style="background:#fff;color:#0b0c10">Apply NEWARRIVAL →</button>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <div class="price-card">
+            <div class="price-tier">Free Evaluation • Same 100% Accuracy</div>
+            <div class="price-amount" data-inr-single="₹0" data-inr-care="₹0" data-usd-single="$0" data-usd-care="$0">₹0</div>
+            <div class="price-note">Up to 50 photos + 1 min max video clip</div>
+            <ul class="price-list">
+              <li>Up to 50 photos per local folder scan</li>
+              <li>Up to 1 minute max video clip test</li>
+              <li>Exact same Neural Vision accuracy engine</li>
+              <li>Verify on your own Windows PC before buying</li>
+            </ul>
+            <button class="price-btn" type="button" data-plan-base="Trial">Get Free Trial →</button>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-tier">Most Popular • Wedding &amp; Creator</div>
+            <div>
+              <span class="price-strike" data-strike-inr="₹2,499" data-strike-usd="$49">₹2,499</span>
+              <span class="price-amount" data-inr-single="₹999" data-inr-care="₹1,399" data-usd-single="$19" data-usd-care="$29">₹999</span>
+            </div>
+            <div class="price-note" data-note-single="60% Launch Offer • 1 Windows PC" data-note-care="1 PC + 12 months of V21/V22 updates">60% Launch Offer • 1 Windows PC</div>
+            <ul class="price-list">
+              <li>Unlimited photos &amp; MP4/CCTV videos</li>
+              <li>Group Photo Mode (deep tile scan)</li>
+              <li>1 FPS / 2 FPS / All-Frames precision</li>
+              <li>Secure hardware-bound offline license</li>
+              <li>Bonus: First 100 get Studio Pack PDF</li>
+            </ul>
+            <button class="price-btn" type="button" data-plan-base="Standard Studio">Request Standard Key →</button>
+          </div>
+
+          <div class="price-card">
+            <div class="price-tier">Studio Pack • 3 Screens / Team Discount</div>
+            <div>
+              <span class="price-strike" data-strike-inr="₹6,999" data-strike-usd="$129">₹6,999</span>
+              <span class="price-amount" data-inr-single="₹2,999" data-inr-care="₹3,699" data-usd-single="$49" data-usd-care="$69">₹2,999</span>
+            </div>
+            <div class="price-note" data-note-single="3 Windows PCs • Save over 57%" data-note-care="3 PCs + 12 months priority updates">3 Windows PCs • Save over 57%</div>
+            <ul class="price-list">
+              <li>Everything in Standard Studio</li>
+              <li>3 hardware-bound offline licenses</li>
+              <li>Priority troubleshooting via email</li>
+              <li>Early access to V21 batch &amp; auto-folders</li>
+            </ul>
+            <button class="price-btn" type="button" data-plan-base="Studio Pack (3 PCs)">Request Studio Pack →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">HONEST ANSWERS</div>
+            <h2 class="section-title">Frequently asked.</h2>
+          </div>
+        </div>
+
+        <div class="accordion reveal" id="faqAccordion">
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap"><span class="acc-title">Does FaceSeek upload any client photos or videos to the internet?</span></div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              No. Detection, matching, smart caching, and timestamp scanning run strictly locally inside Windows using our embedded Neural Vision Engine. Even the browser preview on this website reads your clip via local memory with zero upload.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap"><span class="acc-title">Will it run smoothly on an 8GB RAM laptop without a heavy GPU?</span></div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              Yes. FaceSeek V20 PRO is tuned for everyday Windows PCs. Use 1 FPS mode for rapid first passes on long footage, or 2 FPS / All Frames when absolute recall is required.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap"><span class="acc-title">How do I activate my full version after buying?</span></div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              Open the free Trial app on your PC and click <strong>LICENSE</strong> in the top-right header to copy your unique Machine ID (format: <code>FS20-XXXX-XXXX-XXXX</code>). Include it with your order email to receive your complete Purchase Kit — signed <code>.fslic</code> license file, download link, and 3-step activation guide. Import once and stay unlocked offline forever.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <div class="acc-title-wrap"><span class="acc-title">Why don't you sell via pushy WhatsApp broadcasts?</span></div>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+              Because buyers deserve real transparency. Official website documentation, a working free trial, and clean email correspondence let you verify quality calmly before spending a single rupee.
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-word">FACESEEK</div>
+        <div class="footer-actions">
+          <button class="pill-btn pill-dark" id="footerTrialBtn" type="button"><span>GET TRIAL</span><span class="dot"></span></button>
+          <button class="pill-btn pill-light" data-copy-email type="button">COPY EMAIL</button>
+          <a class="pill-btn pill-light" href="https://www.youtube.com/@internetmaniaworldstore" target="_blank" rel="noopener">YOUTUBE ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026–2027 INTERNET MANIA WORLD STORE • OFFICIAL LAUNCH 01 JAN 2027</span>
+        <span>SUPPORT: internetmaniaworldstore@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Case Study Modal -->
+  <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" aria-hidden="true">
+    <div class="case-modal-media">
+      <video id="caseModalVid" autoplay muted loop playsinline style="display:none"></video>
+      <img id="caseModalImg" src="" alt="" />
+      <button class="modal-close" id="closeCaseBtn" type="button" aria-label="Close case study">×</button>
+    </div>
+    <div class="case-modal-body">
+      <div class="section-kicker" id="caseModalMeta"></div>
+      <h2 class="case-modal-title" id="caseModalTitle"></h2>
+      <p class="case-modal-desc" id="caseModalDesc"></p>
+      <div class="case-specs" id="caseModalSpecs"></div>
+      <div class="case-nav-row">
+        <div class="btn-row">
+          <button class="btn-sm btn-sm-light" id="prevCaseBtn" type="button">← Previous</button>
+          <button class="btn-sm btn-sm-light" id="nextCaseBtn" type="button">Next →</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-sm btn-sm-light" id="caseToLabBtn" type="button">Test in Lab</button>
+          <button class="btn-sm btn-sm-dark" id="caseToTrialBtn" type="button">Get Free Trial →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trial / License Drawer -->
+  <aside class="drawer" id="trialDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="section-kicker" style="margin-bottom:4px">OFFICIAL ACCESS</div>
+        <h2 id="drawerHeading">Get FaceSeek V20 PRO</h2>
+      </div>
+      <button class="sound-btn" id="closeDrawerBtn" type="button" aria-label="Close drawer">×</button>
+    </div>
+
+    <div class="drawer-card">
+      <div style="font-weight:600;font-size:15px">1. Instant Free Trial Download (Windows)</div>
+      <p style="font-size:13.5px;line-height:1.55;color:var(--ink-soft)">
+        <strong>FaceSeek_V20_FREE_TRIAL_Windows.zip</strong> (<span id="trialSizeLabel">108.84 MB</span> • No license key needed • Verified Windows build). Test up to <strong>50 files</strong> and the <strong>first 1 minute (01:00) of any video</strong> completely offline.
+      </p>
+      <div style="font-family:var(--font-mono);font-size:10.5px;line-height:1.45;color:var(--ink-muted);background:#F4F4F9;border:1px solid var(--border);border-radius:10px;padding:8px 10px;word-break:break-all;">
+        SHA-256: <span id="trialShaLabel">9B3A1E683DDBFDD2E4B3D7E24E1A1708C628968AA1DB5B20E339D407DEDA0878</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn-sm btn-sm-dark" id="directDownloadTrialBtn" type="button">↓ Download Free Trial</button>
+        <button class="btn-sm btn-sm-light" id="copyTrialPathBtn" type="button">Copy SHA-256</button>
+      </div>
+      <div class="status-msg ok" id="trialDlStatus"></div>
+    </div>
+
+    <div class="drawer-card">
+      <div style="font-weight:600;font-size:15px">2. Get Download Link / Purchase Kit by Email</div>
+      <p style="font-size:13px;color:var(--ink-soft)">Selected plan: <strong id="selectedPlanLabel">Trial (₹0)</strong></p>
+
+      <div>
+        <label class="field-label" for="reqName">Your Name / Studio</label>
+        <input class="input" id="reqName" type="text" placeholder="e.g., Sharma Wedding Studio" />
+      </div>
+      <div>
+        <label class="field-label" for="reqEmail">Email Address (for instant kit delivery)</label>
+        <input class="input" id="reqEmail" type="email" placeholder="you@domain.com" />
+      </div>
+      <div>
+        <label class="field-label" for="reqCoupon">Launch Offer Coupon Code</label>
+        <input class="input mono" id="reqCoupon" type="text" placeholder="NEWARRIVAL" value="NEWARRIVAL" />
+        <div class="status-msg ok" id="couponStatus">✓ NEWARRIVAL active — 60% Launch Offer + First 100 Bonus!</div>
+      </div>
+
+      <div>
+        <label class="field-label" for="reqMachineId">Machine ID (Optional for Trial • Required for License Key)</label>
+        <input class="input mono" id="reqMachineId" type="text" placeholder="FS20-9C9B-63C1-BEFD" maxlength="19" />
+        <div class="status-msg" id="machineStatus"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-sm btn-sm-dark" id="sendInstantEmailBtn" type="button">✉ Send Link to Email</button>
+        <button class="btn-sm btn-sm-light" id="generateOrderBtn" type="button">↓ Order Ticket</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn-sm btn-sm-light" id="mailtoOrderBtn" type="button" style="width:100%">Open Email App Draft →</button>
+      </div>
+      <div class="status-msg ok" id="orderStatus"></div>
+    </div>
+
+    <div style="font-size:12px;line-height:1.55;color:var(--ink-muted)">
+      Trust Policy: Zero WhatsApp spam. Your Purchase Kit (download link + signed <code>.fslic</code> license key + activation guide) is delivered cleanly to your verified email address.
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // Central deployment config — plug in your free GitHub Releases URL & Cloudflare Worker URL once live!
+      window.FACESEEK_CONFIG = {
+        supportEmail: 'internetmaniaworldstore@gmail.com',
+        trialZipName: 'FaceSeek_V20_FREE_TRIAL_Windows.zip',
+        trialSizeMb: '108.84',
+        trialSha256: '9B3A1E683DDBFDD2E4B3D7E24E1A1708C628968AA1DB5B20E339D407DEDA0878',
+        trialDownloadUrl: 'https://github.com/LALJISINGH22/faceseek-releases/releases/download/v20.4/FaceSeek_V20_FREE_TRIAL_Windows.zip',
+        proDownloadUrl: 'https://github.com/LALJISINGH22/faceseek-releases/releases/download/v20.4/FaceSeek_V20_PRO_FULL_Windows.zip',
+        apiBase: '',          // Add Cloudflare Worker URL here when Resend auto-email is connected
+      };
+      const SUPPORT_EMAIL = window.FACESEEK_CONFIG.supportEmail;
+      const TRIAL_ZIP = window.FACESEEK_CONFIG.trialZipName;
+      document.getElementById('trialSizeLabel').textContent = `${window.FACESEEK_CONFIG.trialSizeMb} MB`;
+      document.getElementById('trialShaLabel').textContent = window.FACESEEK_CONFIG.trialSha256;
+
+      // ---------- Ambient Cursor Aura ----------
+      const aura = document.getElementById('cursorAura');
+      let ax = window.innerWidth * 0.6, ay = window.innerHeight * 0.35;
+      let txAura = ax, tyAura = ay;
+      document.addEventListener('pointermove', (e) => {
+        txAura = e.clientX;
+        tyAura = e.clientY;
+      }, { passive: true });
+      function tickAura() {
+        ax += (txAura - ax) * 0.08;
+        ay += (tyAura - ay) * 0.08;
+        aura.style.left = ax + 'px';
+        aura.style.top = ay + 'px';
+        requestAnimationFrame(tickAura);
+      }
+      tickAura();
+
+      // ---------- Web Audio subtle synth ----------
+      let audioCtx = null, soundOn = false, humOsc = null, humGain = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+      function playTone(freq = 520, dur = 0.06, vol = 0.03, type = 'sine') {
+        if (!soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, ctx.currentTime + dur);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur + 0.02);
+      }
+
+      const soundToggle = document.getElementById('soundToggle');
+      soundToggle.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundToggle.classList.toggle('active', soundOn);
+        soundToggle.setAttribute('aria-pressed', String(soundOn));
+        if (soundOn) {
+          const ctx = ensureAudio();
+          if (ctx) {
+            humOsc = ctx.createOscillator(); humGain = ctx.createGain();
+            humOsc.type = 'sine'; humOsc.frequency.value = 108; humGain.gain.value = 0.008;
+            humOsc.connect(humGain); humGain.connect(ctx.destination); humOsc.start();
+          }
+          playTone(620, 0.08, 0.04);
+          showToast('Subtle UI audio enabled');
+        } else {
+          if (humOsc) { try { humOsc.stop(); } catch (_) {} humOsc = null; }
+          showToast('Audio muted');
+        }
+      });
+
+      // ---------- Toast & Copy ----------
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else fallbackCopy(text, msg);
+      }
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea'); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        showToast(msg);
+      }
+      document.querySelectorAll('[data-copy-email]').forEach(btn => {
+        btn.addEventListener('click', () => { playTone(540, 0.06); copyText(SUPPORT_EMAIL, `Copied: ${SUPPORT_EMAIL}`); });
+      });
+
+      // ---------- Scroll progress & reveals ----------
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('scrollProgress');
+      function onScroll() {
+        const y = window.scrollY;
+        header.classList.toggle('scrolled', y > 28);
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      // ---------- Custom Cursor Pill ----------
+      const cursorPill = document.getElementById('cursorPill');
+      document.addEventListener('pointermove', (e) => {
+        cursorPill.style.left = e.clientX + 'px';
+        cursorPill.style.top = e.clientY + 'px';
+      }, { passive: true });
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.addEventListener('mouseenter', () => { cursorPill.textContent = el.getAttribute('data-cursor'); cursorPill.classList.add('visible'); });
+        el.addEventListener('mouseleave', () => cursorPill.classList.remove('visible'));
+      });
+
+      // ---------- 3D Card Tilt + Luminous Glare ----------
+      document.querySelectorAll('[data-tilt]').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 7.5;
+          const ry = (px - 0.5) * 9.0;
+          card.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+          card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      // ---------- Upgraded Lusion-Grade 3D Biometric Orb + Particle Ribbon ----------
+      const canvas = document.getElementById('heroCanvas');
+      const stage = document.getElementById('canvasStage');
+      const coordEl = document.getElementById('scanCoord');
+      const meshStatus = document.getElementById('meshStatus');
+      const ctx = canvas.getContext('2d');
+
+      let cw = 0, ch = 0, mx = 0, my = 0, tx = 0, ty = 0, pulse = 0, t = 0;
+
+      // Inner geodesic shell
+      const innerPts = [];
+      for (let i = 0; i < 96; i++) {
+        const u = Math.acos(1 - 2 * (i + 0.5) / 96);
+        const v = Math.PI * (1 + Math.sqrt(5)) * i;
+        innerPts.push({ x: Math.sin(u) * Math.cos(v) * 0.66, y: Math.cos(u) * 0.88, z: Math.sin(u) * Math.sin(v) * 0.64, key: i % 8 === 0 });
+      }
+      // Outer flowing orbital ribbon rings
+      const ribbonPts = [];
+      for (let i = 0; i < 160; i++) {
+        const a = (i / 160) * Math.PI * 2;
+        const r = 1.02 + Math.sin(a * 3) * 0.09;
+        ribbonPts.push({ a, r, y: Math.cos(a * 3) * 0.22, ring: 0 });
+        ribbonPts.push({ a: a + 0.4, r: 1.15 + Math.cos(a * 2) * 0.06, y: Math.sin(a * 2) * 0.34, ring: 1 });
+      }
+      // Core landmarks
+      const landmarks = [
+        [-0.22, -0.16, 0.54], [0.22, -0.16, 0.54],
+        [0, 0.04, 0.65], [-0.16, 0.25, 0.52], [0.16, 0.25, 0.52], [0, 0.31, 0.55]
+      ];
+      const trails = [];
+
+      function resizeCanvas() {
+        const r = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = r.width; ch = r.height;
+        canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = (e.clientY - r.top) / r.height;
+        tx = (nx - 0.5) * 1.4;
+        ty = (ny - 0.5) * 1.0;
+        stage.style.transform = `perspective(1200px) rotateX(${(0.5 - ny) * 5.5}deg) rotateY(${(nx - 0.5) * 6.5}deg)`;
+        trails.push({ x: e.clientX - r.left, y: e.clientY - r.top, life: 1 });
+        if (trails.length > 26) trails.shift();
+        meshStatus.textContent = 'TRACKING • NEURAL LOCK';
+      });
+      stage.addEventListener('pointerleave', () => {
+        tx = 0; ty = 0;
+        stage.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+        meshStatus.textContent = '3D FIELD • MOVE CURSOR';
+      });
+      stage.addEventListener('click', () => {
+        pulse = 1;
+        playTone(680, 0.14, 0.045, 'triangle');
+        meshStatus.textContent = 'PULSE • MATCH 95.8%';
+      });
+
+      function proj3(x, y, z, cosY, sinY, cosX, sinX, cx, cy, scale) {
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+        const p = 2.75 / (2.75 - z2);
+        return { sx: cx + x1 * scale * p, sy: cy + y2 * scale * p, z: z2, p };
+      }
+
+      function drawField() {
+        t += 0.0095;
+        mx += (tx - mx) * 0.07;
+        my += (ty - my) * 0.07;
+        pulse *= 0.94;
+
+        ctx.clearRect(0, 0, cw, ch);
+        const cx = cw / 2, cy = ch / 2;
+        const scale = Math.min(cw, ch) * 0.30 * (1 + pulse * 0.09);
+        const rotY = t * 0.72 + mx;
+        const rotX = -0.18 + my * 0.65;
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        coordEl.textContent = `LOCK ${((rotY * 180 / Math.PI) % 360 + 360) % 360 | 0}°`;
+
+        // Luminous volumetric aura behind orb
+        const g1 = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 1.65);
+        g1.addColorStop(0, `rgba(29, 78, 216, ${0.18 + pulse * 0.16})`);
+        g1.addColorStop(0.5, `rgba(16, 185, 129, ${0.09 + pulse * 0.09})`);
+        g1.addColorStop(1, 'rgba(240, 239, 244, 0)');
+        ctx.fillStyle = g1;
+        ctx.beginPath(); ctx.arc(cx, cy, scale * 1.65, 0, Math.PI * 2); ctx.fill();
+
+        // Draw orbiting 3D particle ribbons
+        for (const rp of ribbonPts) {
+          const ang = rp.a + t * (rp.ring === 0 ? 0.55 : -0.38);
+          const x = Math.cos(ang) * rp.r;
+          const z = Math.sin(ang) * rp.r;
+          const y = rp.y + Math.sin(ang * 2 + t * 2) * 0.05;
+          const q = proj3(x, y, z, cosY, sinY, cosX, sinX, cx, cy, scale);
+          const alpha = Math.max(0.12, Math.min(0.85, (q.z + 1.2) / 2.2));
+          ctx.fillStyle = rp.ring === 0
+            ? `rgba(29, 78, 216, ${(alpha * 0.55).toFixed(2)})`
+            : `rgba(16, 185, 129, ${(alpha * 0.52).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(q.sx, q.sy, (rp.ring === 0 ? 1.8 : 1.5) * q.p, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Inner neural shell projection
+        const proj = innerPts.map(p => ({ ...proj3(p.x, p.y, p.z, cosY, sinY, cosX, sinX, cx, cy, scale), key: p.key }));
+        const lmProj = landmarks.map(([x, y, z]) => ({ ...proj3(x, y, z, cosY, sinY, cosX, sinX, cx, cy, scale), lm: true }));
+        const all = proj.concat(lmProj);
+
+        ctx.lineWidth = 0.85;
+        const linkR2 = scale * scale * 0.25;
+        for (let i = 0; i < proj.length; i++) {
+          for (let j = i + 1; j < proj.length; j++) {
+            const dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < linkR2) {
+              const alpha = (1 - d2 / linkR2) * 0.24 * Math.max(0.15, (proj[i].z + proj[j].z + 2) / 3.4);
+              ctx.strokeStyle = `rgba(18, 24, 44, ${alpha.toFixed(3)})`;
+              ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke();
+            }
+          }
+        }
+
+        // Expanding pulse shockwave on click
+        if (pulse > 0.04) {
+          ctx.strokeStyle = `rgba(22, 163, 74, ${(pulse * 0.55).toFixed(2)})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(cx, cy, scale * (0.9 + (1 - pulse) * 0.9), 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // Scanning laser sweep
+        const scanY = cy + Math.sin(t * 2.0) * scale * 0.95;
+        const sg = ctx.createLinearGradient(cx - scale, scanY, cx + scale, scanY);
+        sg.addColorStop(0, 'rgba(22,163,74,0)'); sg.addColorStop(0.5, `rgba(22,163,74,${0.55 + pulse * 0.35})`); sg.addColorStop(1, 'rgba(22,163,74,0)');
+        ctx.strokeStyle = sg; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx - scale * 1.05, scanY); ctx.lineTo(cx + scale * 1.05, scanY); ctx.stroke();
+
+        // Depth-sorted nodes
+        all.sort((a, b) => a.z - b.z);
+        for (const p of all) {
+          const d = Math.max(0.22, Math.min(1, (p.z + 1) / 1.9));
+          if (p.lm) {
+            ctx.fillStyle = `rgba(22, 163, 74, ${(0.72 + d * 0.28).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, 4.6 + pulse * 3, 0, Math.PI * 2); ctx.fill();
+          } else {
+            const near = Math.abs(p.sy - scanY) < 16;
+            ctx.fillStyle = near ? 'rgba(22,163,74,.92)' : p.key ? `rgba(29,78,216,${(0.4 + d * 0.55).toFixed(2)})` : `rgba(18,22,34,${(0.18 + d * 0.65).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, (p.key ? 3.2 : 1.9) * (0.75 + d * 0.4), 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Subtle cursor liquid trail
+        for (let i = trails.length - 1; i >= 0; i--) {
+          const tr = trails[i];
+          tr.life -= 0.045;
+          if (tr.life <= 0) { trails.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(29, 78, 216, ${(tr.life * 0.22).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(tr.x, tr.y, 12 * tr.life, 0, Math.PI * 2); ctx.fill();
+        }
+
+        requestAnimationFrame(drawField);
+      }
+      drawField();
+
+      // ---------- Live EN / HI Switcher ----------
+      const i18n = {
+        en: {
+          nav_trial: 'GET TRIAL', nav_menu: 'MENU', close_label: 'CLOSE',
+          menu_film: 'Launch Film', menu_showcase: 'Showcase', menu_story: 'Capture to Match', menu_lab: 'Interactive Lab',
+          menu_specs: 'Engine Specs', menu_updates: 'Updates', menu_pricing: 'Pricing', menu_faq: 'FAQ',
+          hero_eyebrow: 'V20 PRO • 100% OFFLINE WINDOWS AI • LAUNCH 01 JAN 2027',
+          hero_html: 'Find any face.<br /><span class="muted">Across every frame.</span>',
+          hero_lead: 'Powered by our proprietary Neural Vision Engine, built for wedding studios, editors, and archive teams. Locate one reference face across thousands of photos, crowded group shots, and long videos with exact timestamps — zero cloud upload.',
+          cta_film: '▶ Watch Launch Film', cta_explore: 'Explore Showcase', cta_story: 'See Wedding Flow',
+          film_kicker: 'OFFICIAL PRODUCT FILM • INDIA & GLOBAL', film_title: 'See FaceSeek in action.',
+          film_desc: 'From unsorted studio chaos to instant offline face sorting and live video tracking — watch the complete V20 PRO commercial launch film.',
+          sc_kicker: 'SELECTED MODULES • CLICK ANY CARD', sc_title: 'Built for real archives.',
+          sc_desc: 'Every card below opens an interactive case study showing how FaceSeek V20 PRO processes real wedding photos, night footage, packed groups, and long timelines right on your own PC.',
+          st_kicker: 'WORKFLOW IN ACTION • WEDDING EXAMPLE', st_title: 'One portrait. Every moment found.',
+          st_desc: 'From capturing a single clear reference photo to delivering every matching wedding shot in minutes — completely offline inside FaceSeek V20 PRO.',
+          lab_kicker: 'INTERACTIVE PREVIEW • ZERO SERVER UPLOAD', lab_title: 'Test the workflow now.',
+          lab_desc: 'Try our simulated frame scan or load a 1–3 minute local MP4 right in your browser to bookmark timestamps and generate a verified demo ticket. Files never leave your computer.'
+        },
+        hi: {
+          nav_trial: 'ट्रायल लें', nav_menu: 'मेनू', close_label: 'बंद करें',
+          menu_film: 'लॉन्च फ़िल्म', menu_showcase: 'शोकेस', menu_story: 'कैप्चर से मैच', menu_lab: 'इंटरैक्टिव लैब',
+          menu_specs: 'इंजन स्पेक्स', menu_updates: 'अपडेट्स', menu_pricing: 'कीमत', menu_faq: 'सवाल-जवाब',
+          hero_eyebrow: 'V20 PRO • 100% ऑफलाइन विंडोज AI • लॉन्च 01 जनवरी 2027',
+          hero_html: 'कोई भी चेहरा खोजें।<br /><span class="muted">हर फ़्रेम के अंदर।</span>',
+          hero_lead: 'हमारे शक्तिशाली न्यूरल विज़न इंजन से बना — वेडिंग स्टूडियो, वीडियो एडिटर और आर्काइव टीम के लिए 100% ऑफलाइन डेस्कटॉप AI। हज़ारों फ़ोटो, भीड़ वाली ग्रुप तस्वीरों और लंबे वीडियो में सटीक टाइमस्टैम्प के साथ चेहरा खोजें।',
+          cta_film: '▶ लॉन्च फ़िल्म देखें', cta_explore: 'शोकेस देखें', cta_story: 'वेडिंग डेमो देखें',
+          film_kicker: 'ऑफ़िशियल लॉन्च फ़िल्म • भारत व ग्लोबल', film_title: 'FaceSeek को लाइव काम करते देखें।',
+          film_desc: 'हज़ारों बिखरी फ़ोटो से लेकर ऑफ़लाइन सॉर्टिंग और लाइव वीडियो ट्रैकिंग तक — पूरी लॉन्च फ़िल्म देखें।',
+          sc_kicker: 'प्रमुख मॉड्यूल • किसी भी कार्ड पर क्लिक करें', sc_title: 'असली काम के लिए बना।',
+          sc_desc: 'नीचे हर कार्ड पर क्लिक करें और देखें कि FaceSeek V20 PRO आपके अपने कंप्यूटर पर वेडिंग फ़ोटो, नाइट CCTV फुटेज, Group Photo Mode ग्रुप शॉट्स और लंबी वीडियो टाइमलाइन कैसे स्कैन करता है।',
+          st_kicker: 'लाइव वर्कफ़्लो • वेडिंग उदाहरण', st_title: 'एक फ़ोटो। हर पल तुरंत मिल गया।',
+          st_desc: 'एक साफ रेफ़रेंस फ़ोटो चुनें और कुछ ही मिनटों में शादी की हर मिलती-जुलती तस्वीर व वीडियो मोमेंट ऑफलाइन निकालें।',
+          lab_kicker: 'लाइव प्रीव्यू • जीरो सर्वर अपलोड', lab_title: 'अभी वर्कफ़्लो टेस्ट करें।',
+          lab_desc: 'सिमुलेटेड स्कैन चलाएं या अपने PC का 1–3 मिनट का लोकल MP4 यहीं ब्राउज़र में चलाकर टाइमस्टैम्प बुकमार्क व डेमो टिकट डाउनलोड करें।'
+        }
+      };
+      function applyLang(lang) {
+        const d = i18n[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+        document.getElementById('heroHeadline').innerHTML = d.hero_html;
+        document.getElementById('langEnBtn').className = 'btn-sm ' + (lang === 'en' ? 'btn-sm-dark' : 'btn-sm-light');
+        document.getElementById('langHiBtn').className = 'btn-sm ' + (lang === 'hi' ? 'btn-sm-dark' : 'btn-sm-light');
+        showToast(lang === 'hi' ? 'भाषा बदली: हिन्दी' : 'Language switched: English');
+      }
+      document.getElementById('langEnBtn').addEventListener('click', () => applyLang('en'));
+      document.getElementById('langHiBtn').addEventListener('click', () => applyLang('hi'));
+
+      // ---------- Menu ----------
+      const overlayMenu = document.getElementById('overlayMenu');
+      const openMenuBtn = document.getElementById('openMenuBtn');
+      function setMenu(open) {
+        overlayMenu.classList.toggle('open', open);
+        overlayMenu.setAttribute('aria-hidden', String(!open));
+        openMenuBtn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('no-scroll', open);
+        if (open) playTone(460, 0.06);
+      }
+      openMenuBtn.addEventListener('click', () => setMenu(true));
+      document.getElementById('closeMenuBtn').addEventListener('click', () => setMenu(false));
+      document.querySelectorAll('[data-menu-link]').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+      // ---------- Case Studies (100% Brand-Safe) ----------
+      const cases = [
+        {
+          meta: 'CASE 01 • WEDDING ARCHIVE • LIVE MOTION TRACKING',
+          title: 'Wedding Archive',
+          img: './assets/card_wedding_laptop.jpg',
+          video: './assets/videos/demo_wedding_tracked.mp4',
+          desc: 'Drop one clear bride, groom, or VIP photo and scan thousands of DSLR JPEGs and multi-hour reception videos inside our luminous FaceSeek V20 PRO desktop app — live face tracking works even through moving guests and falling rose petals.',
+          specs: [['Full Native 100%', 'Zero silent downscaling'], ['4/4 Faces Live', 'Bride locked at 93.3%+'], ['0 MB Uploaded', 'Private client footage']],
+          scenario: 'wedding'
+        },
+        {
+          meta: 'CASE 02 • SMART CITY CCTV • LIVE MOTION TRACKING',
+          title: 'Smart City CCTV',
+          img: './assets/card_cctv_night.jpg',
+          video: './assets/videos/demo_cctv_tracked.mp4',
+          desc: 'Our proprietary Neural Vision Engine tracks individuals across night plaza and venue recordings with rolling timecodes and exact HH:MM:SS sighting timestamps even under low streetlighting.',
+          specs: [['All-Frames Mode', 'Zero skipped frames'], ['3/3 Tracked Live', 'Target locked at 93.4%'], ['100% Offline', 'Runs on local PC']],
+          scenario: 'cctv'
+        },
+        {
+          meta: 'CASE 03 • GROUP PHOTO MODE • 2×2 DEEP TILE SCAN',
+          title: 'Deep Group Tiles',
+          img: './assets/card_group_tiles.jpg',
+          video: null,
+          desc: 'Conventional scanners miss tiny faces in crowded wedding and stage photography. Group Photo Mode breaks high-res frames into overlapping tiles to catch every smiling guest cleanly.',
+          specs: [['2×2 Multi-Tile', '9/9 guests locked'], ['Zero Duplicates', 'Smart box merging'], ['Smart Cache', 'Instant repeat scans']],
+          scenario: 'group'
+        },
+        {
+          meta: 'CASE 04 • VIDEO TIMESTAMP LAB • FORENSIC TIMELINE',
+          title: 'Video Timestamp Lab',
+          img: './assets/card_video_timeline.jpg',
+          video: './assets/videos/demo_wedding_tracked.mp4',
+          desc: 'Switch between 1 FPS rapid sweeps, 2 FPS balanced checks, and All-Frames forensic scanning. Every match lists an exact timestamp so editors jump straight to the right moment.',
+          specs: [['1 / 2 / All FPS', 'Per-project precision'], ['Exact Timecode', 'HH:MM:SS sightings'], ['Offline Vault', 'Hardware-bound key']],
+          scenario: 'wedding'
+        }
+      ];
+
+      let currentCase = 0;
+      const backdrop = document.getElementById('backdrop');
+      const caseModal = document.getElementById('caseModal');
+      const trialDrawer = document.getElementById('trialDrawer');
+
+      function renderCase(idx) {
+        currentCase = (idx + cases.length) % cases.length;
+        const c = cases[currentCase];
+        const mv = document.getElementById('caseModalVid');
+        const mi = document.getElementById('caseModalImg');
+        if (c.video) {
+          mv.src = c.video;
+          mv.poster = c.img;
+          mv.style.display = 'block';
+          mi.style.display = 'none';
+          mv.play().catch(() => {});
+        } else {
+          mv.pause();
+          mv.style.display = 'none';
+          mi.src = c.img;
+          mi.alt = c.title;
+          mi.style.display = 'block';
+        }
+        document.getElementById('caseModalMeta').textContent = c.meta;
+        document.getElementById('caseModalTitle').textContent = c.title;
+        document.getElementById('caseModalDesc').textContent = c.desc;
+        document.getElementById('caseModalSpecs').innerHTML = c.specs.map(([v, l]) => `<div class="case-spec"><strong>${v}</strong><span>${l}</span></div>`).join('');
+      }
+      function openCase(idx) { renderCase(idx); backdrop.classList.add('open'); caseModal.classList.add('open'); caseModal.setAttribute('aria-hidden', 'false'); document.body.classList.add('no-scroll'); playTone(580, 0.08); }
+      function closeOverlays() { caseModal.classList.remove('open'); caseModal.setAttribute('aria-hidden', 'true'); trialDrawer.classList.remove('open'); trialDrawer.setAttribute('aria-hidden', 'true'); backdrop.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+
+      document.querySelectorAll('[data-case]').forEach(btn => btn.addEventListener('click', () => openCase(Number(btn.dataset.case))));
+      document.getElementById('closeCaseBtn').addEventListener('click', closeOverlays);
+      document.getElementById('prevCaseBtn').addEventListener('click', () => { playTone(420, 0.05); renderCase(currentCase - 1); });
+      document.getElementById('nextCaseBtn').addEventListener('click', () => { playTone(560, 0.05); renderCase(currentCase + 1); });
+      document.getElementById('caseToLabBtn').addEventListener('click', () => { const sc = cases[currentCase].scenario; closeOverlays(); activateScenario(sc); document.getElementById('lab').scrollIntoView({ behavior: 'smooth' }); });
+      document.getElementById('caseToTrialBtn').addEventListener('click', () => { caseModal.classList.remove('open'); caseModal.setAttribute('aria-hidden', 'true'); openDrawer('Trial (₹0)'); });
+
+      // ---------- Drawer ----------
+      const selectedPlanLabel = document.getElementById('selectedPlanLabel');
+      function openDrawer(plan) { if (plan) selectedPlanLabel.textContent = plan; setMenu(false); backdrop.classList.add('open'); trialDrawer.classList.add('open'); trialDrawer.setAttribute('aria-hidden', 'false'); document.body.classList.add('no-scroll'); playTone(620, 0.07); }
+      document.getElementById('openTrialBtn').addEventListener('click', () => openDrawer('Trial (₹0)'));
+      document.getElementById('footerTrialBtn').addEventListener('click', () => openDrawer('Trial (₹0)'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeOverlays);
+      backdrop.addEventListener('click', closeOverlays);
+      document.querySelectorAll('[data-plan-base]').forEach(btn => btn.addEventListener('click', () => {
+        const card = btn.closest('.price-card');
+        const amt = card.querySelector('.price-amount').textContent;
+        openDrawer(`${btn.dataset.planBase} (${amt})`);
+      }));
+      // copyTrialPathBtn handled below (copies exact SHA-256 checksum)
+
+      const reqMachineId = document.getElementById('reqMachineId');
+      const machineStatus = document.getElementById('machineStatus');
+      reqMachineId.addEventListener('input', () => {
+        const v = reqMachineId.value.trim().toUpperCase(); reqMachineId.value = v;
+        if (!v) { machineStatus.textContent = ''; machineStatus.className = 'status-msg'; }
+        else if (/^FS20-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)) { machineStatus.textContent = '✓ Valid FaceSeek V20 Machine ID format'; machineStatus.className = 'status-msg ok'; }
+        else { machineStatus.textContent = 'Expected format: FS20-XXXX-XXXX-XXXX'; machineStatus.className = 'status-msg err'; }
+      });
+
+      function buildOrderText() {
+        return [
+          'FACESEEK V20 PRO — OFFICIAL ACCESS / LICENSE TICKET',
+          '====================================================',
+          `Date       : ${new Date().toISOString()}`,
+          `Plan       : ${selectedPlanLabel.textContent}`,
+          `Coupon     : ${document.getElementById('reqCoupon').value.trim().toUpperCase() || 'NONE'}`,
+          `Name       : ${document.getElementById('reqName').value.trim() || 'Studio / Buyer'}`,
+          `Email      : ${document.getElementById('reqEmail').value.trim() || '(not provided)'}`,
+          `Machine ID : ${reqMachineId.value.trim() || '(pending trial run)'}`,
+          `Trial File : ${TRIAL_ZIP}`,
+          `Send to    : ${SUPPORT_EMAIL}`
+        ].join('\n');
+      }
+      function downloadText(filename, content) {
+        const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+        const a = document.createElement('a'); a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      document.getElementById('directDownloadTrialBtn').addEventListener('click', () => {
+        const dlUrl = window.FACESEEK_CONFIG.trialDownloadUrl;
+        const st = document.getElementById('trialDlStatus');
+        if (dlUrl) {
+          st.className = 'status-msg ok';
+          st.textContent = '✓ Starting verified Windows trial download...';
+          window.open(dlUrl, '_blank', 'noopener');
+          playTone(720, 0.08);
+          showToast('Opening Free Trial download');
+        } else {
+          st.className = 'status-msg ok';
+          st.textContent = '✓ Package ready locally in Customer_Release folder — attach your GitHub Releases URL in FACESEEK_CONFIG to enable 1-click cloud downloads.';
+          copyText(TRIAL_ZIP, 'Trial ZIP name copied');
+        }
+      });
+      document.getElementById('copyTrialPathBtn').addEventListener('click', () => {
+        copyText(window.FACESEEK_CONFIG.trialSha256, 'SHA-256 checksum copied');
+      });
+      document.getElementById('sendInstantEmailBtn').addEventListener('click', async () => {
+        const email = document.getElementById('reqEmail').value.trim();
+        const name = document.getElementById('reqName').value.trim();
+        const st = document.getElementById('orderStatus');
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          st.className = 'status-msg err';
+          st.textContent = 'Please enter a valid email address first.';
+          return;
+        }
+        const api = window.FACESEEK_CONFIG.apiBase;
+        if (api) {
+          st.className = 'status-msg';
+          st.textContent = 'Sending instant download email...';
+          try {
+            const res = await fetch(`${api.replace(/\/$/, '')}/api/trial-request`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, plan: selectedPlanLabel.textContent, machineId: document.getElementById('reqMachineId').value.trim() }),
+            });
+            const data = await res.json();
+            if (data.ok) {
+              st.className = 'status-msg ok';
+              st.textContent = '✓ Sent! Check your inbox (and spam folder) for your download link.';
+              playTone(760, 0.1);
+              showToast('Email sent successfully');
+            } else {
+              throw new Error(data.error || 'Could not send email');
+            }
+          } catch (err) {
+            st.className = 'status-msg err';
+            st.textContent = `Live email server not reached (${err.message}). Use Order Ticket or Email App Draft below.`;
+          }
+        } else {
+          st.className = 'status-msg ok';
+          st.textContent = '✓ Ready! Once Cloudflare Worker URL is added to FACESEEK_CONFIG, this button sends the luxury HTML email instantly. Opening email draft now.';
+          window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`FaceSeek V20 PRO — ${selectedPlanLabel.textContent}`)}&body=${encodeURIComponent(buildOrderText())}`;
+        }
+      });
+      document.getElementById('generateOrderBtn').addEventListener('click', () => { downloadText('FaceSeek_V20_Order_Ticket.txt', buildOrderText()); document.getElementById('orderStatus').className = 'status-msg ok'; document.getElementById('orderStatus').textContent = '✓ Ticket downloaded! Attach or email it to us anytime.'; playTone(680, 0.08); showToast('Order ticket downloaded'); });
+      document.getElementById('mailtoOrderBtn').addEventListener('click', () => { window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`FaceSeek V20 PRO — ${selectedPlanLabel.textContent}`)}&body=${encodeURIComponent(buildOrderText())}`; });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { setMenu(false); closeOverlays(); }
+        else if (caseModal.classList.contains('open')) { if (e.key === 'ArrowRight') renderCase(currentCase + 1); if (e.key === 'ArrowLeft') renderCase(currentCase - 1); }
+      });
+
+      // ---------- Lab Tabs & Simulator ----------
+      document.querySelectorAll('[data-lab-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.labTab;
+          document.querySelectorAll('[data-lab-tab]').forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+          document.getElementById('panel-sim').classList.toggle('active', target === 'sim');
+          document.getElementById('panel-local').classList.toggle('active', target === 'local');
+          playTone(500, 0.05);
+        });
+      });
+
+      const scenarios = {
+        wedding: {
+          img: './assets/card_wedding_laptop.jpg', video: './assets/videos/demo_wedding_tracked.mp4', label: 'WEDDING_RECEPTION.MP4',
+          hits: [['00:14:22', 'Stage Entry • Full Native', '94.2%'], ['00:48:09', 'Family Group • Deep Tile Scan', '92.6%'], ['01:08:46', 'Reception Live Lock', '93.3%'], ['02:31:10', 'Vidaai Highlight Shot', '93.4%']]
+        },
+        cctv: {
+          img: './assets/card_cctv_night.jpg', video: './assets/videos/demo_cctv_tracked.mp4', label: 'CAM_04_NIGHT_PLAZA.MP4',
+          hits: [['00:12:04', 'Plaza East Entry', '91.9%'], ['00:42:19', 'Primary Corridor Live Lock', '93.4%'], ['01:09:51', 'West Exit Angle', '91.8%']]
+        },
+        group: {
+          img: './assets/card_group_tiles.jpg', video: null, label: 'GARDEN_GROUP_4K.JPG',
+          hits: [['TILE 01', 'Left Trio Locked (#1–#3)', '94.5%'], ['TILE 02', 'Center Bride Target Lock', '94.3%'], ['TILE 03', 'Right Group Verified (#6–#9)', '94.1%']]
+        }
+      };
+      let activeScenario = 'wedding', activeMode = '2 FPS Balanced', scanTimer = null;
+      function activateScenario(key) {
+        activeScenario = key;
+        const sc = scenarios[key];
+        const sv = document.getElementById('simVideo');
+        const si = document.getElementById('simImage');
+        if (sc.video) {
+          sv.src = sc.video; sv.poster = sc.img; sv.style.display = 'block'; si.style.display = 'none';
+          sv.play().catch(() => {});
+        } else {
+          sv.pause(); sv.style.display = 'none'; si.src = sc.img; si.style.display = 'block';
+        }
+        document.getElementById('simBadge').textContent = `READY • ${sc.label}`;
+        document.querySelectorAll('#scenarioChips .select-chip').forEach(b => b.classList.toggle('active', b.dataset.scenario === key));
+      }
+      document.querySelectorAll('#scenarioChips .select-chip').forEach(btn => btn.addEventListener('click', () => { activateScenario(btn.dataset.scenario); playTone(480, 0.05); }));
+      document.querySelectorAll('#modeChips .select-chip').forEach(btn => btn.addEventListener('click', () => { activeMode = btn.dataset.mode; document.querySelectorAll('#modeChips .select-chip').forEach(b => b.classList.toggle('active', b === btn)); playTone(540, 0.05); }));
+
+      document.getElementById('runScanBtn').addEventListener('click', () => {
+        clearInterval(scanTimer);
+        const sc = scenarios[activeScenario], screen = document.getElementById('simScreen'), fill = document.getElementById('scanProgress'), pctEl = document.getElementById('scanPct'), lblEl = document.getElementById('scanLabel'), list = document.getElementById('hitList');
+        screen.classList.add('scanning'); lblEl.textContent = `SCANNING • ${activeMode.toUpperCase()}`; document.getElementById('simBadge').textContent = `SCANNING • ${sc.label}`; list.innerHTML = '';
+        let pct = 0; playTone(600, 0.08);
+        scanTimer = setInterval(() => {
+          pct = Math.min(100, pct + (activeMode.startsWith('1') ? 10 : activeMode.startsWith('2') ? 7 : 4));
+          fill.style.width = pct + '%'; pctEl.textContent = pct + '%';
+          if (pct >= 100) {
+            clearInterval(scanTimer); screen.classList.remove('scanning');
+            lblEl.textContent = `COMPLETE • ${sc.hits.length} DEMO HITS`; document.getElementById('simBadge').textContent = `DONE • ${sc.hits.length} HITS FOUND`;
+            list.innerHTML = sc.hits.map(([t, d, s]) => `<div class="hit-item"><div><span class="hit-time">${t}</span> — ${d}</div><span class="hit-score">${s}</span></div>`).join('');
+            playTone(760, 0.1); showToast(`Scan demo complete: ${sc.hits.length} hits`);
+          }
+        }, 70);
+      });
+      document.getElementById('exportSimBtn').addEventListener('click', () => {
+        const sc = scenarios[activeScenario];
+        downloadText(`FaceSeek_Demo_${activeScenario}.txt`, ['FACESEEK V20 PRO — INTERACTIVE LAB REPORT', `Scenario : ${sc.label}`, `Mode     : ${activeMode}`, '', ...sc.hits.map(([t, d, s]) => `${t} | ${d} | ${s}`)].join('\n'));
+        showToast('Demo report exported');
+      });
+
+      // ---------- Local Video Preview ----------
+      const localVideo = document.getElementById('localVideo'), localInput = document.getElementById('localVideoInput'), markerList = document.getElementById('markerList');
+      let localUrl = null; const markers = [];
+      const fmtTime = s => Number.isFinite(s) ? `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}` : '00:00';
+      localInput.addEventListener('change', () => {
+        const f = localInput.files && localInput.files[0]; if (!f) return;
+        if (localUrl) URL.revokeObjectURL(localUrl);
+        localUrl = URL.createObjectURL(f); localVideo.src = localUrl;
+        document.getElementById('vidFile').textContent = f.name.length > 16 ? f.name.slice(0,14)+'…' : f.name;
+        document.getElementById('vidSize').textContent = (f.size/(1024*1024)).toFixed(1)+' MB';
+        document.getElementById('localBadge').textContent = 'LOADED LOCALLY • 0 BYTES SENT';
+        showToast('Video loaded locally in browser');
+      });
+      localVideo.addEventListener('loadedmetadata', () => { document.getElementById('vidDur').textContent = fmtTime(localVideo.duration); });
+      document.getElementById('addMarkerBtn').addEventListener('click', () => {
+        markers.push(localVideo.currentTime || 0);
+        markerList.innerHTML = markers.map((t,i) => `<button class="hit-item" type="button" data-jump="${t}" style="width:100%;text-align:left"><span>Bookmark #${i+1}</span><span class="hit-time">${fmtTime(t)} ↗</span></button>`).join('');
+        markerList.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { localVideo.currentTime = Number(b.dataset.jump); localVideo.play().catch(()=>{}); }));
+        playTone(620, 0.06); showToast(`Bookmarked ${fmtTime(localVideo.currentTime || 0)}`);
+      });
+      document.getElementById('downloadTicketBtn').addEventListener('click', () => {
+        downloadText('FaceSeek_Demo_Request.txt', ['FACESEEK V20 PRO — LOCAL VIDEO TEST TICKET', `Clip Name : ${document.getElementById('vidFile').textContent}`, `Duration  : ${document.getElementById('vidDur').textContent}`, `File Size : ${document.getElementById('vidSize').textContent}`, `Bookmarks : ${markers.length ? markers.map(fmtTime).join(', ') : 'none'}`, `Contact   : ${SUPPORT_EMAIL}`].join('\n'));
+        showToast('Demo ticket downloaded');
+      });
+
+      // ---------- Accordions & Dual India/Global Pricing ----------
+      document.querySelectorAll('.acc-trigger').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const item = tr.closest('.acc-item'), willOpen = !item.classList.contains('open');
+          item.classList.toggle('open', willOpen); tr.setAttribute('aria-expanded', String(willOpen));
+          playTone(willOpen ? 540 : 420, 0.05);
+        });
+      });
+      let planMode = 'single', planCurrency = 'inr';
+      function refreshPrices() {
+        document.querySelectorAll('.price-amount').forEach(el => {
+          el.textContent = el.getAttribute(`data-${planCurrency}-${planMode}`);
+        });
+        document.querySelectorAll('.price-strike').forEach(el => {
+          el.textContent = el.getAttribute(`data-strike-${planCurrency}`);
+        });
+        document.querySelectorAll('.price-note').forEach(el => {
+          if (el.dataset.noteSingle) el.textContent = planMode === 'care' ? el.dataset.noteCare : el.dataset.noteSingle;
+        });
+        document.querySelectorAll('[data-currency]').forEach(b => b.classList.toggle('active', b.dataset.currency === planCurrency));
+        document.getElementById('headerCurrLabel').textContent = planCurrency === 'usd' ? '$ USD' : '₹ INR';
+      }
+      document.getElementById('headerCurrBtn').addEventListener('click', () => {
+        planCurrency = planCurrency === 'inr' ? 'usd' : 'inr';
+        refreshPrices(); playTone(620, 0.05);
+        showToast(planCurrency === 'usd' ? 'Switched to Global USD ($)' : 'Switched to India INR (₹)');
+      });
+      document.getElementById('applyCouponQuickBtn').addEventListener('click', () => {
+        document.getElementById('reqCoupon').value = 'NEWARRIVAL';
+        document.getElementById('couponStatus').textContent = '✓ NEWARRIVAL active — 60% Launch Offer + First 100 Bonus!';
+        document.getElementById('couponStatus').className = 'status-msg ok';
+        openDrawer(`Standard Studio (${planCurrency === 'usd' ? '$19' : '₹999'})`);
+      });
+      document.getElementById('reqCoupon').addEventListener('input', (e) => {
+        const v = e.target.value.trim().toUpperCase(); e.target.value = v;
+        const st = document.getElementById('couponStatus');
+        if (v === 'NEWARRIVAL' || v === 'LAUNCH2027') {
+          st.textContent = `✓ ${v} active — 60% Launch Offer + First 100 Bonus!`;
+          st.className = 'status-msg ok';
+        } else if (!v) {
+          st.textContent = ''; st.className = 'status-msg';
+        } else {
+          st.textContent = 'Try launch code: NEWARRIVAL'; st.className = 'status-msg err';
+        }
+      });
+      document.querySelectorAll('[data-plan-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          planMode = btn.dataset.planMode;
+          document.querySelectorAll('[data-plan-mode]').forEach(b => b.classList.toggle('active', b === btn));
+          refreshPrices(); playTone(580, 0.05);
+        });
+      });
+      document.querySelectorAll('[data-currency]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          planCurrency = btn.dataset.currency;
+          refreshPrices(); playTone(620, 0.05);
+          showToast(planCurrency === 'usd' ? 'Global USD pricing enabled' : 'India INR pricing enabled');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
